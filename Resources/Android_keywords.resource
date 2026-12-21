@@ -220,9 +220,13 @@ Apply Config Profile and Validate Result
   # Apply config profile and verify the result
     Click Text                    SELECT DEVICES TO APPLY
     Sleep           10s
-    Click Element       xpath=//qp1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View
+    #Select device
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]
+    #Click on Apply
     Click Element       xpath=//android.widget.Button
-    Click Element       xpath=//qp1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View/android.widget.Button
+    #Click apply
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View/android.widget.Button
+    #Continue Apply
     Click Element       xpath=//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.widget.Button
     Sleep         60s
     Wait Until Page Contains        Update Report
@@ -231,3 +235,48 @@ Apply Config Profile and Validate Result
 
     # 2. Assert that the text is present, else throw a custom failure message
     Page Should Contain Text      Update complete    error=Test Failed: 'Update complete' confirmation text was not found on the screen.
+
+Go back to home page
+    #Click on Acknowledge
+    Click Element     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]/android.widget.Button
+    Wait Until Element Is Visible     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]
+
+Run Single Profile Execution Flow
+    [Arguments]    ${Config_Profile_Name}    ${scroll_arguments}
+    
+    FOR    ${i}    IN RANGE    10    # Maximum 10 scroll attempts
+        ${is_found}=    Run Keyword And Return Status    Page Should Contain Text    ${Config_Profile_Name}
+        IF    ${is_found}
+            Click Text    ${Config_Profile_Name}
+            BREAK
+        END
+        Execute Script    mobile: scrollGesture    &{scroll_arguments}
+        Sleep    1s    
+    END
+    
+    Page Should Contain Text    ${Config_Profile_Name}    error=Profile ${Config_Profile_Name} was not found after scrolling.
+    Wait Until Page Contains    SELECT DEVICES TO APPLY    timeout=20s
+    
+    # Apply profile steps
+    Click Text                  SELECT DEVICES TO APPLY
+    Sleep           10s
+    #Click on device
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View
+    #Apply profile
+    Click Element       xpath=//android.widget.Button
+    #Apply
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View/android.widget.Button
+    #Continue apply
+    Click Element       xpath=//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.widget.Button
+    Sleep         60s
+    Wait Until Page Contains        Update Report
+    
+    # Result verification checkpoints
+    Wait Until Page Contains      Update complete    timeout=30s
+    Page Should Contain Text      Update complete    error=Test Failed: 'Update complete' confirmation text was not found on the screen.
+
+Reset App UI State To Home Screen
+    # Re-executed to return back out to your primary menu screen setup regardless of pass/fail outcome
+    #Click on Acknowledge
+    Click Element     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]/android.widget.Button
+    Wait Until Element Is Visible     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View     timeout=20s

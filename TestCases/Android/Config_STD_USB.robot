@@ -15,8 +15,9 @@ Verify User Can apply configuration profile sucssfully
     Navigate And Select Testing Endpoint
     Enter Credentials    ${User1-Details}[username]   ${User1-Details}[password]
     Submit Login Form
-    Sleep          60s
+    Sleep          150s
     Give The Permission  
     Open Config Screen   
     Select Config profile
     Apply Config Profile and Validate Result
+    Go back to home page

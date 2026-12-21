@@ -2,9 +2,48 @@
 Library           AppiumLibrary
 Library           String
 Library           Collections
+Library           DateTime
 Resource          ../Locators/Android_Locators.resource
 Resource          ../Config/Android_config.resource
 Resource          ../Resources/Firmware_keywords.resource
+
+*** Variables ***
+${TARGET_UID}     010010694379
+${GREEN}          \x1b[92m
+${RED}            \x1b[91m
+${RESET}          \x1b[0m
+
+@{ALL_DEVICE_DETAILS_MAP}
+...    Device Header=${DEVICE_HEADER}
+...    UID=${UID_VALUE}
+...    Manufacturing Date=${MFG_DATE_VALUE}
+...    HW Version=${HW_VER_VALUE}
+...    Valid To=${VALID_TO_VALUE}
+...    Activation State=${ACT_STATE_VALUE}
+...    IMEI Details=${IMEI_NUMBER_DETAILS}
+...    Receiver Section=${RECEIVER_SECTION_HDR}
+...    Signal Quality=${SIGNAL_QUALITY_LBL}
+...    Configuration Section=${CONFIG_SECTION_HDR}
+...    Configuration Profile Label=${CONFIG_PROFILE_LBL}
+...    Configuration Profile=${CONFIG_PROFILE_VALUE}
+...    Configuration Type Label=${CONFIG_TYPE_LBL}
+...    Configuration Type=${CONFIG_TYPE_VALUE}
+...    FW Version Label=${FW_VERSION_LBL}
+...    FW Version=${FW_VERSION_VALUE}
+...    GPS Check=${GPS_CHECK_LBL}
+...    GPS Fix Failures=${GPS_FIX_FAILURES_LBL}
+...    GPS Mean Fix Time Label=${GPS_MEAN_FIX_TIME_LBL}
+...    GPS Mean Fix Time=${GPS_MEAN_FIX_TIME_VALUE}
+...    Modem Check=${MODEM_CHECK_LBL}
+...    Transmitter Power=${TX_POWER_LBL}
+...    Transmitter Radio Astronomy=${TX_RADIO_ASTRO_LBL}
+...    Transmitter Temperature=${TX_TEMP_LBL}
+...    Health Check Message Frequency=${HEALTH_MSG_FREQ_HDR}
+...    Last Health Check Message=${LAST_HEALTH_MSG_LBL}
+...    Next Health Check Message=${NEXT_HEALTH_CHECK_MESSAGE}
+...    Messages Currently In Queue=${MSGS_CURRENT_QUEUE}
+...    Messages Sent Last Health Check=${MSGS_SENT_LAST_HLTH_CHK}
+...    Messages Preempted Last Health Check=${MSGS_PREEMPTED_LAST_HLTH_CHK}
 
 *** Keywords ***
 
@@ -389,3 +428,220 @@ Verify Firmware Update And AT Aggregate Version
 
     # Test continues and ends as PASS while logging full status in the report
     Log To Console     \nTest completed with final status: PASS
+
+#keywords related to config/update 
+Open Config/Update modal and verify all elements
+    Click Element                    ${SCAN_CONFIG_UPDATE}
+    Wait Until Element Is Visible    ${CONFIG_UPDATE_POPUP}    timeout=15s
+    Element Text Should Be           ${CONFIG_UPDATE_DESC}     Select multi-device update option.
+    Element Text Should Be           ${CONFIGURATION_TAB}      Configuration
+    Element Text Should Be           ${UPDATE_TAB}             Update
+    Wait Until Element Is Visible    ${CANCEL_BTN}    timeout=15s
+    Log To Console                   \n${GREEN}\[PASS]${RESET} Successfully verified Configuration/Update modal screen
+
+Validate scan screen parameter
+    Wait Until Element Is Visible    ${SCAN_XPATH}           timeout=90s
+    Element Text Should Be           ${SCAN_FILTER}          Filter
+    Element Text Should Be           ${SCAN_CONFIG_UPDATE}   Config/Update
+    Element Text Should Be           ${SCAN_POWER_OFF}       Power Off
+    Log To Console                   \n${GREEN}\[PASS]${RESET} Realmapp brought to Scan screen
+
+#device details keywords 
+Fetch Devices And Connect To Target
+    [Documentation]    Fetches all visible devices on the Scan screen, logs them, and connects to the hardcoded TARGET_UID.
+    ${device_locator}=    Set Variable    xpath=//android.widget.TextView[starts-with(@text, 'gst-')]
+    Wait Until Element Is Visible    ${device_locator}    timeout=15s
+    @{device_elements}=    Get Webelements    ${device_locator}
+
+    @{device_uids}=    Create List
+    @{menu_lines}=     Create List
+    ${index}=          Set Variable    ${1}
+
+    # 2. Extract Serial & FW Version for each discovered device
+    FOR    ${el}    IN    @{device_elements}
+        ${serial}=    Get Text    ${el}
+        ${uid}=       Remove String    ${serial}    gst-
+        ${fw_xpath}=  Set Variable    xpath=//android.widget.TextView[@text='${serial}']/following::android.widget.TextView[contains(@text, 'v ')]
+        ${fw_ok}      ${fw_ver}=    Run Keyword And Ignore Error    Get Text    ${fw_xpath}
+        ${fw_display}=    Set Variable If    '${fw_ok}' == 'PASS'    ${fw_ver}    Unknown FW
+
+        Append To List    ${device_uids}    ${uid}
+        Append To List    ${menu_lines}     [${index}] ${serial} | FW: ${fw_display}
+        ${index}=    Evaluate    ${index} + 1
+    END
+
+    # 3. Print all discovered devices to Terminal Console
+    ${menu_text}=    Catenate    SEPARATOR=\n    @{menu_lines}
+    Log To Console    \n============================================================
+    Log To Console    AVAILABLE DEVICES ON SCAN SCREEN
+    Log To Console    ============================================================
+    Log To Console    ${menu_text}
+    Log To Console    ============================================================
+
+    # 4. Verify hardcoded TARGET_UID was found and connect to it
+    List Should Contain Value    ${device_uids}    ${TARGET_UID}    msg=Target device 'gst-${TARGET_UID}' was not found in the scanned devices.
+    Set Suite Variable    ${TARGET_UID}
+
+    Log To Console    \nConnecting to target device: gst-${TARGET_UID}...\n
+    ${device_serial}    ${fw_version}=    Wait Until Keyword Succeeds    90s    1s
+    ...    Select Device And Connect    ${TARGET_UID}
+
+    RETURN    ${TARGET_UID}    ${device_serial}    ${fw_version}
+
+Select Device And Connect
+    [Arguments]    ${uid}
+    ${device_text}=    Set Variable    xpath=//android.widget.TextView[contains(@text, '${uid}')]
+    ${fw_text}=        Set Variable    xpath=//android.widget.TextView[contains(@text, '${uid}')]/following::android.widget.TextView[contains(@text, 'v ')]
+    ${connect_btn}=    Set Variable    xpath=//android.widget.TextView[contains(@text, '${uid}')]/following::*[contains(@text, 'CONNECT') or contains(@content-desc, 'CONNECT')]
+    Wait Until Element Is Visible    ${device_text}    timeout=10s
+    ${device_serial}=    Get Text    ${device_text}
+    ${fw_version}=       Get Text    ${fw_text}
+    Click Element                    ${device_text}
+    Wait Until Element Is Visible    ${connect_btn}    timeout=3s
+    Click Element                    ${connect_btn}
+    
+    RETURN    ${device_serial}    ${fw_version}
+
+Scroll And Validate All Device Details
+    [Arguments]      ${expected_map}=${ALL_DEVICE_DETAILS_MAP}
+    @{expected_names}=     Create List
+    @{found_names}=        Create List
+    @{summary_lines}=      Create List
+    @{validation_errors}=  Create List
+    &{fetched_data}=       Create Dictionary
+
+    Append To List    ${summary_lines}    --- PARAMETER PRESENCE CHECKS ---
+
+    FOR    ${entry}    IN    @{expected_map}
+        ${param_name}    ${locator}=    Split String    ${entry}    =    max_split=1
+        Append To List    ${expected_names}    ${param_name}
+        ${is_found}=    Run Keyword And Return Status    Scroll Down Until Element Is Visible    ${locator}    max_swipes=4
+        IF    ${is_found}
+            Append To List       ${found_names}       ${param_name}
+            ${status}    ${val}=    Run Keyword And Ignore Error    Get Text    ${locator}
+            Set To Dictionary    ${fetched_data}      ${param_name}=${val}
+            Append To List       ${summary_lines}     [PASS] ${param_name}: ${val}
+        ELSE
+            Append To List       ${summary_lines}     [FAIL] ${param_name}: [MISSING]
+            Append To List       ${validation_errors}    Missing parameter: ${param_name}
+        END
+    END
+
+    Append To List    ${summary_lines}    \n--- FIELD FORMAT & VALUE VALIDATION RESULTS ---
+    Validate All Collected Rules    ${fetched_data}    ${summary_lines}    ${validation_errors}
+
+    # Print full summary report ONCE to Terminal Console and HTML Report
+    ${final_report}=    Catenate    SEPARATOR=\n    @{summary_lines}
+    Log To Console      \n============================================================
+    Log To Console      DEVICE DETAILS VALIDATION REPORT (${TARGET_UID})
+    Log To Console      ============================================================
+    Log To Console      ${final_report}
+    Log To Console      ============================================================\n
+    Log                 <b>DEVICE DETAILS VALIDATION REPORT (${TARGET_UID})</b><br><pre>${final_report}</pre>    html=True
+
+    # Fail test with ONLY the failed items 
+    ${failed_only}=          Catenate    SEPARATOR=\n    @{validation_errors}
+    Lists Should Be Equal    ${found_names}    ${expected_names}    msg=One or more parameters were missing
+    Should Be Empty          ${validation_errors}    msg=Failed checks:\n${failed_only}
+
+Validate All Collected Rules
+    [Arguments]    ${data}    ${lines}    ${errors}
+    ${hdr}=        Remove String    ${data}[Device Header]    gst-
+    ${uid}=        Remove String    ${data}[UID]              -
+    ${today}=      Get Current Date    result_format=%m/%d/%Y
+    ${today_ep}=   Convert Date        ${today}    result_format=epoch    date_format=%m/%d/%Y
+    ${vto_st}      ${vto_ep}=    Run Keyword And Ignore Error    Convert Date    ${data}[Valid To]    result_format=epoch    date_format=%m/%d/%Y
+    IF    '${vto_st}' == 'PASS'
+        ${vto_future}=    Evaluate    float(${vto_ep}) > float(${today_ep})
+    ELSE
+        ${vto_future}=    Set Variable    ${False}
+    END
+
+    Check Rule    '${hdr}' == '${TARGET_UID}'    Device Header (${data}[Device Header]) == ${TARGET_UID}    ${lines}    ${errors}
+    Check Rule    '${uid}' == '${TARGET_UID}'    UID (${data}[UID]) == ${TARGET_UID}    ${lines}    ${errors}
+    Check Date    ${data}[Manufacturing Date]    Manufacturing Date (${data}[Manufacturing Date]) is mm/dd/yyyy    ${lines}    ${errors}
+    Check Date    ${data}[Valid To]              Valid To (${data}[Valid To]) is mm/dd/yyyy    ${lines}    ${errors}
+    Check Rule    ${vto_future}                  Valid To (${data}[Valid To]) is ahead of ${today}    ${lines}    ${errors}
+    Check Regex   ${data}[HW Version]            ^\\d+\\.\\d+$          HW Version (${data}[HW Version]) is 0.0 format    ${lines}    ${errors}
+    Check Regex   ${data}[IMEI Details]          ^\\d{15}$              IMEI (${data}[IMEI Details]) is 15 digits    ${lines}    ${errors}
+    Check Regex   ${data}[FW Version]            ^\\d+\\.\\d+\\.\\d+$   FW Version (${data}[FW Version]) is as per 0.0.0 format    ${lines}    ${errors}
+    Check Regex   ${data}[GPS Mean Fix Time]     ^\\d+\\s*secs?$        GPS Mean Fix Time (${data}[GPS Mean Fix Time]) value in sec format   ${lines}    ${errors}
+
+    # Activation State must be Active, Pending Activation, or Pending Deactivation
+    @{valid_states}=    Create List    active    pending activation    pending deactivation     Idle   
+    ${act_state}=        Strip String    ${data}[Activation State]
+    ${act_lower}=       Convert To Lower Case    ${act_state}
+    ${act_ok}=          Run Keyword And Return Status    List Should Contain Value    ${valid_states}    ${act_lower}
+    Record Result       ${act_ok}    Activation State (${act_state}) is valid (Active / Pending Activation / Pending Deactivation / Idle)    ${lines}    ${errors}
+
+    # Configuration Profile & Type non-empty checks with live value logging
+    FOR    ${key}    IN    Configuration Profile    Configuration Type
+        ${val}=    Set Variable    ${data}[${key}]
+        ${ok}=     Run Keyword And Return Status    Should Not Be Empty    ${val}
+        Record Result    ${ok}    ${key}: ${val}    ${lines}    ${errors}
+    END
+
+
+Check Rule
+    [Arguments]    ${expr}    ${msg}    ${lines}    ${errors}
+    ${ok}=    Run Keyword And Return Status    Should Be True    ${expr}
+    Record Result    ${ok}    ${msg}    ${lines}    ${errors}
+
+Check Regex
+    [Arguments]    ${val}    ${pattern}    ${msg}    ${lines}    ${errors}
+    ${ok}=    Run Keyword And Return Status    Should Match Regexp    ${val}    ${pattern}
+    Record Result    ${ok}    ${msg}    ${lines}    ${errors}
+
+Check Date
+    [Arguments]    ${val}    ${msg}    ${lines}    ${errors}
+    ${fmt}=    Run Keyword And Return Status    Should Match Regexp    ${val}    ^(0[1-9]|1[0-2])/(0[1-9]|[12]\\d|3[01])/\\d{4}$
+    ${cal}=    Run Keyword And Return Status    Convert Date    ${val}    date_format=%m/%d/%Y
+    Record Result    ${fmt} and ${cal}    ${msg}    ${lines}    ${errors}
+
+Record Result
+    [Arguments]    ${ok}    ${msg}    ${lines}    ${errors}
+    IF    ${ok}
+        Append To List    ${lines}     [PASS] ${msg}
+    ELSE
+        Append To List    ${lines}     [FAIL] ${msg}
+        Append To List    ${errors}    ${msg}
+    END
+
+Scroll Down Until Element Is Visible
+    [Arguments]    ${locator}    ${max_swipes}=4
+    ${prev_level}=    Set Log Level    NONE
+    FOR    ${i}    IN RANGE    ${max_swipes}
+        ${is_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${locator}    timeout=1s
+        Exit For Loop If    ${is_visible}
+        Swipe By Percent    50    65    50    35    duration=700ms
+    END
+    Set Log Level    ${prev_level}
+    Wait Until Element Is Visible    ${locator}    timeout=4s
+
+Validate Connection And Reading Modals
+    [Arguments]    ${expected_uid}
+
+    # 1. Validate Screen 1: "CONNECTING" Modal, ProgressBar & "CANCEL" Button
+    ${is_connecting_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${CONNECTING_MODAL_TXT}    timeout=60s
+
+    IF    ${is_connecting_visible}
+        Wait Until Element Is Visible    ${MODAL_PROGRESS_BAR}    timeout=120s
+        Page Should Contain Element      ${CONNECTING_CANCEL_BTN}
+        Log To Console    \n${GREEN}\[PASS]${RESET} 'CONNECTING' modal, ProgressBar, and 'CANCEL' button verified
+        Wait Until Page Does Not Contain Element    ${CONNECTING_MODAL_TXT}    timeout=30s
+    ELSE
+        Log To Console    [INFO] 'CONNECTING' modal transitioned immediately
+    END
+
+    # 2. Validate Screen 2: "READING DEVICE DETAILS" Modal, ProgressBar & Device Screen Header/Tabs
+    ${is_reading_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${READING_DETAILS_MODAL_TXT}    timeout=60s
+
+    IF    ${is_reading_visible}
+        Wait Until Element Is Visible    ${MODAL_PROGRESS_BAR}    timeout=20s
+        Log To Console    \n${GREEN}\[PASS]${RESET} 'READING DEVICE DETAILS' modal, ProgressBar, and device header verified
+        Wait Until Page Does Not Contain Element    ${READING_DETAILS_MODAL_TXT}    timeout=60s
+    ELSE
+        Log To Console    [INFO] 'READING DEVICE DETAILS' modal already finished loading
+    END

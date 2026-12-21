@@ -46,6 +46,15 @@ ${RESET}          \x1b[0m
 ...    Messages Preempted Last Health Check=${MSGS_PREEMPTED_LAST_HLTH_CHK}
 
 *** Keywords ***
+
+Suite And Device Setup
+    Start Realm Application
+    Connect To Nordic Device
+
+Suite And Device Teardown
+    Stop Realm Application
+    # Close All Ports
+
 # Login Page Keywords
 Enter Credentials
     [Arguments]    ${username}    ${password}

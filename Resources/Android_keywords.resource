@@ -46,15 +46,6 @@ ${RESET}          \x1b[0m
 ...    Messages Preempted Last Health Check=${MSGS_PREEMPTED_LAST_HLTH_CHK}
 
 *** Keywords ***
-
-Suite And Device Setup
-    Start Realm Application
-    Connect To Nordic Device
-
-Suite And Device Teardown
-    Stop Realm Application
-    # Close All Ports
-
 # Login Page Keywords
 Enter Credentials
     [Arguments]    ${username}    ${password}
@@ -124,10 +115,10 @@ Interact With Filter Button
     
 Interact With Config Update Button
     [Documentation]    Verifies that the Config/Update button is clickable and executes the action.
-    Wait Until Element Is Visible    ${BTN_CONFIG_UPDATE}    timeout=2145s
+    Wait Until Element Is Visible    ${BTN_CONFIG_UPDATE}    timeout=245s
     Click Element                    ${BTN_CONFIG_UPDATE}
     # Pauses execution for exactly 15 seconds before moving to the next test or teardown
-    Sleep                            5s
+    Sleep                            15s
     Log To Console    User is able to Interact With Config Update Button successfully.
     # TODO: Add verification keyword here for the Configuration screen change
 
@@ -203,10 +194,10 @@ Perform Firmware Update Process
     Execute Firmware Update
     Handle Warning And Continue Update
     # Call the new dynamic status inspector immediately after execution completes
-    #Determine Firmware Update 
-    
+    #Determine Firmware Update
+
 Determine Firmware Update Result
-    [Documentation]    Dynamically inspects the screen post-update execution 
+    [Documentation]    Dynamically inspects the screen post-update execution
     ...                to safely determine if it succeeded, failed, or was skipped.
     ...                Returns the status string without failing the test case.
     [Arguments]    ${timeout}=600s    ${poll_interval}=2s
@@ -238,7 +229,7 @@ Determine Firmware Update Result
             Fail    \n[RESULT] Update Status: FAILED! (An error layout was captured on screen)
             #Log To Console    \n[RESULT] Update Status: FAILED! (An error layout was captured on screen)
             Log               [RESULT] Update Status: FAILED! (An error layout was captured on screen)    level=WARN
-            
+
             #Wait Until Element Is Visible    ${ACKNOWLEDGE_BTN}    timeout=5s
             #Click Element                    ${ACKNOWLEDGE_BTN}
             #RETURN
@@ -308,9 +299,13 @@ Apply Config Profile and Validate Result
   # Apply config profile and verify the result
     Click Text                    SELECT DEVICES TO APPLY
     Sleep           10s
-    Click Element       xpath=//qp1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View
+    #Select device
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]
+    #Click on Apply
     Click Element       xpath=//android.widget.Button
-    Click Element       xpath=//qp1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View/android.widget.Button
+    #Click apply
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View/android.widget.Button
+    #Continue Apply
     Click Element       xpath=//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.widget.Button
     Sleep         60s
     Wait Until Page Contains        Update Report
@@ -320,24 +315,70 @@ Apply Config Profile and Validate Result
     # 2. Assert that the text is present, else throw a custom failure message
     Page Should Contain Text      Update complete    error=Test Failed: 'Update complete' confirmation text was not found on the screen.
 
+Go back to home page
+    #Click on Acknowledge
+    Click Element     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]/android.widget.Button
+    Wait Until Element Is Visible     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]
+
+Run Single Profile Execution Flow
+    [Arguments]    ${Config_Profile_Name}    ${scroll_arguments}
+
+    FOR    ${i}    IN RANGE    10    # Maximum 10 scroll attempts
+        ${is_found}=    Run Keyword And Return Status    Page Should Contain Text    ${Config_Profile_Name}
+        IF    ${is_found}
+            Click Text    ${Config_Profile_Name}
+            BREAK
+        END
+        Execute Script    mobile: scrollGesture    &{scroll_arguments}
+        Sleep    1s
+    END
+
+    Page Should Contain Text    ${Config_Profile_Name}    error=Profile ${Config_Profile_Name} was not found after scrolling.
+    Wait Until Page Contains    SELECT DEVICES TO APPLY    timeout=20s
+
+    # Apply profile steps
+    Click Text                  SELECT DEVICES TO APPLY
+    Sleep           10s
+    #Click on device
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View
+    #Apply profile
+    Click Element       xpath=//android.widget.Button
+    #Apply
+    Click Element       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[3]/android.view.View/android.widget.Button
+    #Continue apply
+    Click Element       xpath=//android.view.ViewGroup/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.widget.Button
+    Sleep         60s
+    Wait Until Page Contains        Update Report
+
+    # Result verification checkpoints
+    Wait Until Page Contains      Update complete    timeout=30s
+    Page Should Contain Text      Update complete    error=Test Failed: 'Update complete' confirmation text was not found on the screen.
+
+Reset App UI State To Home Screen
+    # Re-executed to return back out to your primary menu screen setup regardless of pass/fail outcome
+    #Click on Acknowledge
+    Click Element     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]/android.widget.Button
+    Wait Until Element Is Visible     xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View     timeout=20s
+
+
 
 Click Acknowledge Button
     [Documentation]    Clicks the ACKNOWLEDGE button on the update report screen.
     #Clicks the ACKNOWLEDGE button on the update report screen
-    Wait Until Element Is Visible    xpath=${Acknowledge_Button}    timeout=10s   
+    Wait Until Element Is Visible    xpath=${Acknowledge_Button}    timeout=10s
     Click Element      ${Acknowledge_Button}
 
 Verify Device Software Version
     [Documentation]    Locates the version text node and verifies it matches v 0.2.0.
-   
+
     # Wait for the version text element to be visible on the screen
     Wait Until Element Is Visible    xpath=${VERSION_XPATH}    timeout=10s
-    
+
     # Retrieve the text from the located element
     ${actual_version}=    Get Text    xpath=${VERSION_XPATH}
-    
+
     # Compare and verify that the actual text matches the expected value
-    Should Be Equal As Strings    ${actual_version}    ${EXPECTED_VERSION}    
+    Should Be Equal As Strings    ${actual_version}    ${EXPECTED_VERSION}
 
 Verify Nordic Version vs Mobile app fw version
     [Documentation]    Verify Nordic Version vs Mobile app fw version
@@ -345,7 +386,7 @@ Verify Nordic Version vs Mobile app fw version
     # 1. Fetch the version text displayed on the mobile app UI (e.g., "v 0.2.0")
     Wait Until Element Is Visible    xpath=${VERSION_XPATH}    timeout=25s
     ${FW_version_raw}=               Get Text    xpath=${VERSION_XPATH}
-    
+
     # 2. Clean the string to handle potential formatting variations (e.g., stripping "v " to leave "0.2.0")
     ${FW_version_clean}=             Replace String    ${FW_version_raw}    v${SPACE}    ${EMPTY}
     ${FW_version_clean}=             Strip String      ${FW_version_clean}
@@ -353,18 +394,18 @@ Verify Nordic Version vs Mobile app fw version
     ${at_response}=                  Send AT Command    AT+CGMR?
     # 1. Clean the prefix text
     ${clean_csv}=       Replace String    ${at_response}    +CGMR:${SPACE}    ${EMPTY}
-    
+
     # 2. Break string cleanly into a list variable array
     @{version_list}=    Split String      ${clean_csv}      ,
-    
-    # 3. Safely target array index 0 
+
+    # 3. Safely target array index 0
     ${first_version}=   Get From List     ${version_list}    0
-    
+
     # 4. Enforce strict matching using standard string equality
     BuiltIn.Should Be Equal As Strings    ${first_version}    ${FW_version_clean}
     ...    msg=Expected first value to be ${FW_version_clean} but found ${first_version}
-    
-    Log To Console    message= The Nordic FW ${first_version} version is match with Latest updated FW from the Application. 
+
+    Log To Console    message= The Nordic FW ${first_version} version is match with Latest updated FW from the Application.
 
 Get Expected Firmware Version
     [Documentation]    Extracts '0.2.0' cleanly even if the UI text ends with '...', '…', or ':'.
@@ -429,7 +470,7 @@ Verify Firmware Update And AT Aggregate Version
     # Test continues and ends as PASS while logging full status in the report
     Log To Console     \nTest completed with final status: PASS
 
-#keywords related to config/update 
+#keywords related to config/update
 Open Config/Update modal and verify all elements
     Click Element                    ${SCAN_CONFIG_UPDATE}
     Wait Until Element Is Visible    ${CONFIG_UPDATE_POPUP}    timeout=15s
@@ -446,7 +487,7 @@ Validate scan screen parameter
     Element Text Should Be           ${SCAN_POWER_OFF}       Power Off
     Log To Console                   \n${GREEN}\[PASS]${RESET} Realmapp brought to Scan screen
 
-#device details keywords 
+#device details keywords
 Fetch Devices And Connect To Target
     [Documentation]    Fetches all visible devices on the Scan screen, logs them, and connects to the hardcoded TARGET_UID.
     ${device_locator}=    Set Variable    xpath=//android.widget.TextView[starts-with(@text, 'gst-')]
@@ -499,7 +540,7 @@ Select Device And Connect
     Click Element                    ${device_text}
     Wait Until Element Is Visible    ${connect_btn}    timeout=3s
     Click Element                    ${connect_btn}
-    
+
     RETURN    ${device_serial}    ${fw_version}
 
 Scroll And Validate All Device Details
@@ -539,7 +580,7 @@ Scroll And Validate All Device Details
     Log To Console      ============================================================\n
     Log                 <b>DEVICE DETAILS VALIDATION REPORT (${TARGET_UID})</b><br><pre>${final_report}</pre>    html=True
 
-    # Fail test with ONLY the failed items 
+    # Fail test with ONLY the failed items
     ${failed_only}=          Catenate    SEPARATOR=\n    @{validation_errors}
     Lists Should Be Equal    ${found_names}    ${expected_names}    msg=One or more parameters were missing
     Should Be Empty          ${validation_errors}    msg=Failed checks:\n${failed_only}
@@ -568,7 +609,7 @@ Validate All Collected Rules
     Check Regex   ${data}[GPS Mean Fix Time]     ^\\d+\\s*secs?$        GPS Mean Fix Time (${data}[GPS Mean Fix Time]) value in sec format   ${lines}    ${errors}
 
     # Activation State must be Active, Pending Activation, or Pending Deactivation
-    @{valid_states}=    Create List    active    pending activation    pending deactivation     Idle   
+    @{valid_states}=    Create List    active    pending activation    pending deactivation     Idle
     ${act_state}=        Strip String    ${data}[Activation State]
     ${act_lower}=       Convert To Lower Case    ${act_state}
     ${act_ok}=          Run Keyword And Return Status    List Should Contain Value    ${valid_states}    ${act_lower}

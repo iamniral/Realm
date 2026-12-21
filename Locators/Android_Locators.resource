@@ -22,17 +22,19 @@ ${TESTING_ENDPOINT}          xpath=//android.view.View[@clickable='true'][.//and
 ${ConfigUpdate_Button}       xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]
 ${Configuration_Button}      xpath=//android.widget.TextView[@text="Configuration"]
 ${Intergrity200_Button}      xpath=//android.widget.TextView[@text="INTEGRITY 200"]
+${Config_Profile_Name}       Adv_Per_TRACK
+${Alow_Permission}           xpath=//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
 ${Config_Profile_Name}       Std_USB_D_12_A_34
 ${Alow_Permission1}           xpath=//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
 ${Alow_Permission}           xpath=//android.widget.Button[contains(@text, 'Allow') or contains(@text, 'while using the app')]
 ${TITLE_LOCATOR}             xpath=//android.view.View[./android.widget.TextView[@text='Scan']]
 #config button
-${CONFIG_UPDATE_BUTTON}      xpath=//android.view.View[@clickable='true' and .//android.widget.TextView[@text='Config/Update']]
+${CONFIG_UPDATE_BUTTON}      xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]
 
 
 # Highly specific button locators based on the screen layout
 ${BTN_FILTER}                xpath=//android.view.View[@clickable='true' and .//android.widget.TextView[@text='Filter']]
-${BTN_CONFIG_UPDATE}         xpath=//android.view.View[@content-desc="Config/Update"]
+${BTN_CONFIG_UPDATE}         xpath=//android.view.View[@clickable='true' and .//android.widget.TextView[@text='Config/Update']]
 ${BTN_POWER_OFF}             xpath=//android.view.View[@clickable='true' and .//android.widget.TextView[@text='Power Off']]
 
 # configuration field from the list
@@ -77,7 +79,7 @@ ${SCAN_POWER_OFF}            xpath=//android.widget.TextView[contains(@text, "Po
 ${CONFIG_UPDATE_POPUP}       xpath=//android.widget.TextView[@text="CONFIG/UPDATE"]
 ${CONFIG/UPDATE_HEADER}      xpath=//android.widget.TextView[@text="CONFIG/UPDATE"]
 ${CONFIG_UPDATE_DESC}        xpath=//android.widget.TextView[@text="Select multi-device update option."]
-${CONFIGURATION_TAB}         xpath=//android.widget.TextView[@text="Configuration"] 
+${CONFIGURATION_TAB}         xpath=//android.widget.TextView[@text="Configuration"]
 ${UPDATE_TAB}                xpath=//android.widget.TextView[@text="Update"]
 ${CANCEL_BTN}                xpath=//*[contains(@text, "CANCEL")]
 ${CANCEL_BTN_TAP}            xpath=//android.widget.Buttons
@@ -98,14 +100,14 @@ ${ACT_STATE_VALUE}           xpath=//android.widget.TextView[@text="ACTIVATION S
 ${IMEI_NUMBER_DETAILS}       xpath=//android.widget.TextView[@text="IMEI"]/following::android.widget.TextView[string-length(@text)=15]
 
 
-#Xpath locators for device details screen after scrolling 
+#Xpath locators for device details screen after scrolling
 ${FW_VERSION_LBL}            xpath=//android.widget.TextView[@text="FW VERSION"]
 ${RECEIVER_SECTION_HDR}      xpath=//android.widget.TextView[@text="RECEIVER"]
 ${SIGNAL_QUALITY_LBL}        xpath=//android.widget.TextView[@text="SIGNAL QUALITY"]
 ${CONFIG_SECTION_HDR}        xpath=//android.widget.TextView[@text="CONFIGURATION"]
 ${CONFIG_PROFILE_LBL}        xpath=//android.widget.TextView[@text="CONFIGURATION PROFILE"]
 ${CONFIG_TYPE_LBL}           xpath=//android.widget.TextView[@text="CONFIGURATION TYPE"]
-#get dynamic values for device details screen 
+#get dynamic values for device details screen
 ${CONFIG_PROFILE_VALUE}      xpath=//android.widget.TextView[@text="CONFIGURATION PROFILE"]/following::android.widget.TextView
 ${CONFIG_TYPE_VALUE}         xpath=//android.widget.TextView[@text="CONFIGURATION TYPE"]/following-sibling::android.widget.TextView[1]
 #${FW_VERSION_VALUE}          xpath=//android.widget.TextView[@text="FW VERSION"]/following::android.widget.TextView[contains(@text, '.')]
@@ -128,7 +130,7 @@ ${MSGS_CURRENT_QUEUE}                 xpath=//android.widget.TextView[@text="MES
 ${MSGS_SENT_LAST_HLTH_CHK}            xpath=//android.widget.TextView[@text="MESSAGES SENT SINCE LAST HEALTH CHECK"]
 ${MSGS_PREEMPTED_LAST_HLTH_CHK}       xpath=//android.widget.TextView[@text="MESSAGES PREEMPTED SINCE LAST HEALTH CHECK"]
 ${BACK_ARROW_DEVICE_DETAILS_TAP}      xpath=//op1/android.view.View/android.view.View/android.view.View[1]/android.view.View/android.view.View[2]/android.view.View/android.view.View[1]/android.widget.Button
-#locators for validating connecting modal 
+#locators for validating connecting modal
 ${CONNECTING_MODAL_TXT}               xpath=//android.widget.TextView[@text="CONNECTING"]
 ${CONNECTING_CANCEL_BTN}              xpath=//android.widget.Button[@text="CANCEL"] | //android.widget.TextView[@text="CANCEL"]
 ${READING_DETAILS_MODAL_TXT}          xpath=//android.widget.TextView[@text="READING DEVICE DETAILS"]

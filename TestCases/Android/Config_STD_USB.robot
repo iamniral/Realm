@@ -9,6 +9,7 @@ Test Teardown     Suite And Device Teardown
 *** Test Cases ***
 Verify User Can apply configuration profile sucssfully 
     [Documentation]    Apply configuration profile
+    [Tags]    smoke
 
     Open Settings Screen
     Unlock Developer Options By Tapping Version    tap_count=10

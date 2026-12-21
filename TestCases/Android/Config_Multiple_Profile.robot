@@ -14,6 +14,7 @@ ${RESULTS_CSV}    ${CURDIR}/execution_results.csv
 *** Test Cases ***
 Verify User Can apply configuration profile sucssfully 
     [Documentation]    Apply configuration profiles from CSV one by one and track results
+    [Tags]    smoke
 
     Open Settings Screen
     Unlock Developer Options By Tapping Version    tap_count=10

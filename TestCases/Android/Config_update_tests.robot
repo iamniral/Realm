@@ -8,6 +8,7 @@ Test Teardown     Stop Realm Application
 *** Test Cases ***
 Verify Config/update modal successfully
     [Documentation]    Verifies the Config/Update modal elements and ensures cancelling returns cleanly to the Scan screen.
+    [Tags]    smoke
 
     Open Settings Screen
     Unlock Developer Options By Tapping Version    tap_count=10

@@ -11,6 +11,7 @@ ${TARGET_UID}     010010694379
 *** Test Cases ***
 Verify User Connect To Device And Fetch Device Details Successfully
     [Documentation]    Logs in, scans available devices,connect to target device and validates all device details.
+    [Tags]    regression
 
     Open Settings Screen
     Unlock Developer Options By Tapping Version    tap_count=10

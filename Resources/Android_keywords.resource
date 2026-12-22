@@ -389,3 +389,82 @@ Verify Firmware Update And AT Aggregate Version
 
     # Test continues and ends as PASS while logging full status in the report
     Log To Console     \nTest completed with final status: PASS
+Select Device From Scan List
+    [Arguments]    ${device_id}
+    ${row_locator}=    Set Variable    xpath=//android.widget.TextView[@text='${device_id}']/ancestor::android.view.View[@clickable='true'][1]
+    Wait Until Page Contains Element    ${row_locator}    timeout=20s
+    ${connect_locator}=    Set Variable    xpath=//android.widget.TextView[@text='${device_id}']/ancestor::android.view.View[@clickable='true'][1]//android.widget.TextView[@text='CONNECT']/parent::android.view.View[@clickable='true']
+    ${already_expanded}=    Run Keyword And Return Status    Page Should Contain Element    ${connect_locator}
+    IF    not ${already_expanded}
+        Click Element    ${row_locator}
+    END
+
+Click Connect Button For Device
+    [Arguments]    ${device_id}
+    ${connect_locator}=    Set Variable    xpath=//android.widget.TextView[@text='${device_id}']/ancestor::android.view.View[@clickable='true'][1]//android.widget.TextView[@text='CONNECT']/parent::android.view.View[@clickable='true']
+    Wait Until Page Contains Element    ${connect_locator}    timeout=10s
+    Click Element                       ${connect_locator}
+
+Verify Connected Device UID
+    [Arguments]    ${expected_header_id}    ${expected_uid}
+    ${header_locator}=    Set Variable    xpath=//android.widget.TextView[@text='${expected_header_id}']
+    Wait Until Page Contains Element    ${UID_VALUE_LOCATOR}    timeout=40s
+    Element Text Should Be              ${header_locator}       ${expected_header_id}
+    Element Text Should Be              ${UID_VALUE_LOCATOR}    ${expected_uid}
+
+Verify Fast Search Wifi Behavior And Click
+    Wait Until Page Contains Element    ${ACTIVATION_STATE_LOCATOR}    timeout=15s
+    ${is_active}=    Run Keyword And Return Status    Element Text Should Be    ${ACTIVATION_STATE_LOCATOR}    Active
+    IF    ${is_active}
+        Log To Console   ACTIVATION STATE is Active. Enabling Wi-Fi first to verify START FAST SEARCH is disabled.
+        Turn Wifi On
+        Wait Until Page Contains Element    ${FAST_SEARCH_BTN_LOCATOR}    timeout=10s
+        Wait Until Keyword Succeeds    15s    1s    Element Attribute Should Match    ${FAST_SEARCH_BTN_LOCATOR}    enabled    false
+
+        Log To Console    Turning Wi-Fi OFF and waiting for START FAST SEARCH to become enabled.
+        Turn Wifi Off
+        Wait Until Keyword Succeeds    15s    1s    Element Attribute Should Match    ${FAST_SEARCH_BTN_LOCATOR}    enabled    true
+        Click Element                       ${FAST_SEARCH_BTN_LOCATOR}
+    ELSE
+        ${actual_state}=    Get Text    ${ACTIVATION_STATE_LOCATOR}
+        Fail    Cannot start Fast Search because ACTIVATION STATE is '${actual_state}' instead of 'Active'.
+    END
+
+Handle Fast Search Response Dialog
+    [Documentation]    Checks whether Fast Search succeeded or failed. Closes the dialog in either case and returns True on success or False on failure.
+    Wait Until Page Contains Element    ${CLOSE_DIALOG_BTN_LOCATOR}    timeout=20s
+    ${is_success}=    Run Keyword And Return Status    Page Should Contain Element    ${FAST_SEARCH_SUCCESS_MSG}
+    IF    ${is_success}
+        Element Text Should Be    ${FAST_SEARCH_SUCCESS_MSG}    ${EXPECTED_FAST_SEARCH_MSG}
+        Log To Console  Fast Search started successfully. Closing confirmation dialog.
+        Click Element    ${CLOSE_DIALOG_BTN_LOCATOR}
+        Wait Until Page Does Not Contain Element    ${CLOSE_DIALOG_BTN_LOCATOR}    timeout=10s
+        RETURN    ${True}
+    END
+
+    ${is_error}=    Run Keyword And Return Status    Page Should Contain Element    ${FAST_SEARCH_ERROR_MSG}
+    IF    ${is_error}
+        Log To Console    Detected error dialog: '${FAST_SEARCH_ERROR_TEXT}'. Clicking CLOSE.    WARN
+        Click Element    ${CLOSE_DIALOG_BTN_LOCATOR}
+        Wait Until Page Does Not Contain Element    ${CLOSE_DIALOG_BTN_LOCATOR}    timeout=10s
+        RETURN    ${False}
+    END
+
+    Fail    Unexpected dialog displayed after clicking START FAST SEARCH.
+
+Return To Scan List If On Details Screen
+    [Documentation]    If closing the error dialog leaves the app on the Details screen, taps the top-left Back button so the Scan list CONNECT button is accessible.
+    ${on_details}=    Run Keyword And Return Status    Page Should Contain Element    ${BACK_BTN_LOCATOR}
+    IF    ${on_details}
+        Click Element    ${BACK_BTN_LOCATOR}
+    END
+
+Turn Wifi Off
+    [Documentation]    Disables Wi-Fi on the connected Android device via ADB.
+    ${result}=    Run Process    adb    shell    svc    wifi    disable
+    Should Be Equal As Integers    ${result.rc}    0    msg=Failed to turn off Wi-Fi: ${result.stderr}
+
+Turn Wifi On
+    [Documentation]    Enables Wi-Fi on the connected Android device via ADB.
+    ${result}=    Run Process    adb    shell    svc    wifi    enable
+    Should Be Equal As Integers    ${result.rc}    0    msg=Failed to turn on Wi-Fi: ${result.stderr}

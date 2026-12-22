@@ -7,7 +7,7 @@ Library           OperatingSystem
 
 *** Variables ***
 ${OUTPUT_DIR}    ${CURDIR}/../Output
-${PORT}          COM18          # Or /dev/ttyUSB0 on Linux
+${PORT}          COM22          # Or /dev/ttyUSB0 on Linux
 ${BAUD}          115200
 ${TERMINATOR}    \r\n
 
@@ -18,7 +18,8 @@ Connect To Nordic Device
     Add Port    ${PORT}    baudrate=${BAUD}    timeout=2
     Open Port   ${PORT}
     Reset Input Buffer    ${PORT}
-    Send AT Command    AT+MFGSECAUTH=1,>St33_D(-d8!)52.
+    #Send AT Command    AT+MFGSECAUTH=1,>St33_D(-d8!)52.
+    Send AT Command    AT+MFGSECAUTH=1,v67Z_kb01og}Ia?m
 
 
 

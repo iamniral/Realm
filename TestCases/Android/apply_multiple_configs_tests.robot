@@ -18,7 +18,6 @@ Verify User Can apply configuration profile sucssfully
 
     Switch To The Testing Endpoint
     Login Mobile App
-
     #Initialize the Results File with clean headers
     Create File       ${RESULTS_CSV}    Profile_Name,Status,Reason\n
     

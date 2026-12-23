@@ -478,6 +478,7 @@ Verify Firmware Update And AT Aggregate Version
 
     # Test continues and ends as PASS while logging full status in the report
     Log To Console     \nTest completed with final status: PASS
+    Sleep         25s
 
 #keywords related to config/update
 Open Config/Update modal and verify all elements

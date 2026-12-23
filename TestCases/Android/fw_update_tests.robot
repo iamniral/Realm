@@ -11,9 +11,6 @@ Verify The User Can Perform Nordic Firmware Update
     [Tags]    smoke
     Switch To The Testing Endpoint
     Login Mobile App
-
     Perform Firmware Update Process
     Verify Firmware Update And AT Aggregate Version
-
-   # Verify Status Text Visibility
-    #Verify Firmware Update Status
+    Verify Nordic Version vs Mobile app fw version

@@ -11,13 +11,8 @@ Verify User Can apply configuration profile sucssfully
     [Documentation]    Apply configuration profile
     [Tags]    smoke
 
-    Open Settings Screen
-    Unlock Developer Options By Tapping Version    tap_count=10
-    Navigate And Select Testing Endpoint
-    Enter Credentials    ${User1-Details}[username]   ${User1-Details}[password]
-    Submit Login Form
-    Sleep          150s
-    Give The Permission  
+    Switch To The Testing Endpoint
+    Login Mobile App
     Open Config Screen   
     Select Config profile
     Apply Config Profile and Validate Result

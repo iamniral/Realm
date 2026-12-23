@@ -105,6 +105,7 @@ Switch To The Testing Endpoint
 Login Mobile App
     Enter Credentials   ${User1-Details}[username]   ${User1-Details}[password]
     Submit Login Form
+    Give The Permission
      
 # Verify Page Title Is Scan
 #      [Documentation]    Verifies that the page title displays the text 'Scan'.
@@ -194,8 +195,7 @@ Handle Warning And Continue Update
     #Trigger Firmware Update
 
 Perform Firmware Update Process
-    #Select Configuration From Popup List  
-    Give The Permission
+    #Select Configuration From Popup List
     Interact With Config Update Button
     Select Update From Popup List
     Select INT200 From Popup List

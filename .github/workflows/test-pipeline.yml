@@ -13,6 +13,10 @@ concurrency:
   group: hardware-test-bench
   cancel-in-progress: false
 
+# Supplies your proxy/firewall root CA certificate to Node.js actions (like upload-artifact)
+env:
+  NODE_EXTRA_CA_CERTS: C:\certs\corporate-root-ca.pem
+
 jobs:
   smoke-tests:
     if: github.event_name == 'pull_request'

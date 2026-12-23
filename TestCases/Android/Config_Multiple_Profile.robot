@@ -16,13 +16,8 @@ Verify User Can apply configuration profile sucssfully
     [Documentation]    Apply configuration profiles from CSV one by one and track results
     [Tags]    smoke
 
-    Open Settings Screen
-    Unlock Developer Options By Tapping Version    tap_count=10
-    Navigate And Select Testing Endpoint
-    Enter Credentials    ${User1-Details}[username]   ${User1-Details}[password]
-    Submit Login Form
-    Sleep          150s
-    Give The Permission  
+    Switch To The Testing Endpoint
+    Login Mobile App
 
     #Initialize the Results File with clean headers
     Create File       ${RESULTS_CSV}    Profile_Name,Status,Reason\n

@@ -46,7 +46,7 @@ ${ITEM_UPDATE}               xpath=//android.view.View[./android.widget.TextView
 ${ITEM_INT200}               xpath=//android.view.View[./android.widget.TextView[@text='UPDATE']]/android.widget.TextView[@text='INTEGRITY 200']
 
 ${RADIO_DEVICE_GST}          xpath=//android.view.View[.//android.widget.TextView[@text='gst-010010696390']]/android.view.View[@content-desc='selector_indicator']
-#${RADIO_DEVICE_GST}      xpath=//android.view.View[.//android.widget.TextView[@text='gst-010010695392']]/android.view.View[@content-desc='selector_indicator']
+#${RADIO_DEVICE_GST}          xpath=//android.view.View[.//android.widget.TextView[@text='gst-010008494170']]/android.view.View[@content-desc='selector_indicator']
 ${TXT_SELECTION_COUNT}       xpath=//android.widget.TextView[contains(@text, 'devices selected')]
 ${BTN_REVIEW_DEVICES}        xpath=//android.view.View[@clickable='true' and .//android.widget.TextView[@text='REVIEW DEVICES TO UPDATE']]
 ${BTN_UPDATE}                xpath=//android.view.View[@clickable="true"]//android.widget.TextView[@text="UPDATE"]
@@ -62,16 +62,16 @@ ${STATUS_XPATH}    //android.widget.TextView[@text='No update needed']
 ${Acknowledge_Button}         //android.widget.TextView[@text="ACKNOWLEDGE"]/following-sibling::android.widget.Button
 
 #${VERSION_XPATH}   //android.view.View[@clickable="true"])[1]//android.widget.TextView[@text="v 0.2.0"]
-#${VERSION_XPATH}    //android.widget.TextView[@text="gst-010010696390"]/following-sibling::android.widget.TextView[1]
+${VERSION_XPATH}    //android.widget.TextView[@text="gst-010010696390"]/following-sibling::android.widget.TextView[1]
 
-${EXPECTED_VERSION}   v 0.2.0
+${EXPECTED_VERSION}   v 0.2.2
 
 #${UPDATE_HEADER_XPATH}    //android.widget.TextView[@text="Update complete"]
 #${ACKNOWLEDGE_BTN}       //android.widget.TextView[@text="ACKNOWLEDGE"]/parent::android.view.View
 # Add a failure locator based on your UI's error screen layout if applicable
 ${FAILURE_HEADER_XPATH}   //android.widget.TextView[@text="gst-010010696390"]/following-sibling::android.widget.TextView[@text="Failed"]
 #${LATEST_FW_VERSION}      //android.widget.TextView[@text="The following devices will be updated to the latest firmware version 0.2.0:"]
-${LATEST_FW_VERSION}      //android.widget.TextView[@text="Updating devices to firmware version 0.2.0 …"]
+${LATEST_FW_VERSION}      //android.widget.TextView[@text="Updating devices to firmware version 0.2.2 …"]
 ${SCAN_XPATH}                xpath=//android.widget.TextView[@text="Scan"]
 ${SCAN_FILTER}               xpath=//android.widget.TextView[contains(@text, "Filter")]
 ${SCAN_CONFIG_UPDATE}        xpath=//android.widget.TextView[contains(@text, "Config/Update")]

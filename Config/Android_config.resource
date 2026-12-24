@@ -5,7 +5,8 @@ Library           AppiumLibrary
 ${REMOTE_URL}     http://127.0.0.1:4723
 ${PLATFORM}       Android
 #${DEVICE_NAME}    4B181VDAQ0001S
-${DEVICE_NAME}     RZCX927AG1F
+#${DEVICE_NAME}     RZCX927AG1F
+${DEVICE_NAME}     804KPQJ1799828
 ${APP_PACKAGE}    com.globalstar.realm
 ${APP_ACTIVITY}   com.globalstar.iot.system.MainActivity
 

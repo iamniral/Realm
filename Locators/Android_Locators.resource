@@ -62,7 +62,7 @@ ${STATUS_XPATH}    //android.widget.TextView[@text='No update needed']
 ${Acknowledge_Button}         //android.widget.TextView[@text="ACKNOWLEDGE"]/following-sibling::android.widget.Button
 
 #${VERSION_XPATH}   //android.view.View[@clickable="true"])[1]//android.widget.TextView[@text="v 0.2.0"]
-#${VERSION_XPATH}    //android.widget.TextView[@text="gst-010010696390"]/following-sibling::android.widget.TextView[1]
+${VERSION_XPATH}    //android.widget.TextView[@text="gst-010010696390"]/following-sibling::android.widget.TextView[1]
 
 ${EXPECTED_VERSION}   v 0.2.0
 
@@ -71,7 +71,7 @@ ${EXPECTED_VERSION}   v 0.2.0
 # Add a failure locator based on your UI's error screen layout if applicable
 ${FAILURE_HEADER_XPATH}   //android.widget.TextView[@text="gst-010010696390"]/following-sibling::android.widget.TextView[@text="Failed"]
 #${LATEST_FW_VERSION}      //android.widget.TextView[@text="The following devices will be updated to the latest firmware version 0.2.0:"]
-${LATEST_FW_VERSION}      //android.widget.TextView[@text="Updating devices to firmware version 0.2.0 …"]
+${LATEST_FW_VERSION}      //android.widget.TextView[@text="Updating devices to firmware version 0.2.2 …"]
 ${SCAN_XPATH}                xpath=//android.widget.TextView[@text="Scan"]
 ${SCAN_FILTER}               xpath=//android.widget.TextView[contains(@text, "Filter")]
 ${SCAN_CONFIG_UPDATE}        xpath=//android.widget.TextView[contains(@text, "Config/Update")]
@@ -136,3 +136,28 @@ ${CONNECTING_CANCEL_BTN}              xpath=//android.widget.Button[@text="CANCE
 ${READING_DETAILS_MODAL_TXT}          xpath=//android.widget.TextView[@text="READING DEVICE DETAILS"]
 ${MODAL_PROGRESS_BAR}                 xpath=//android.widget.ProgressBar
 ${DETAILS_TAB}                        xpath=//android.view.View[@content-desc="Details"]
+
+#Fastsearch related 
+
+#Scan screen related variables.
+#${TARGET_DEVICE_ID}    gst-010010695392
+${TARGET_DEVICE_ID}    gst-010010696390
+${DEVICE_ROW_LOCATOR}  xpath=//android.widget.TextView[@text='${TARGET_DEVICE_ID}']/ancestor::android.view.View[@clickable='true']
+${CONNECT_BTN_LOCATOR}    xpath=//android.widget.TextView[@text='${TARGET_DEVICE_ID}']/ancestor::android.view.View[@clickable='true'][1]//android.widget.TextView[@text='CONNECT']/parent::android.view.View[@clickable='true']
+#${HEADER_DEVICE_ID}    gst-010010695392
+#${FORMATTED_UID}       010-010-695-392
+${HEADER_DEVICE_ID}    gst-010010696390
+${FORMATTED_UID}       010-010-696-390
+
+${HEADER_ID_LOCATOR}   xpath=//android.widget.TextView[@text='${HEADER_DEVICE_ID}']
+${UID_VALUE_LOCATOR}   xpath=//android.widget.TextView[@text='UID']/following-sibling::android.widget.TextView[1]
+
+${ACTIVATION_STATE_LOCATOR}    xpath=//android.widget.TextView[@text='ACTIVATION STATE']/following-sibling::android.widget.TextView[1]
+${FAST_SEARCH_BTN_LOCATOR}     xpath=//android.widget.TextView[@text='START FAST SEARCH']/parent::android.view.View[@clickable='true']
+${FAST_SEARCH_SUCCESS_MSG}       xpath=//android.widget.TextView[contains(@text, 'Fast Search started successfully')]
+${CLOSE_DIALOG_BTN_LOCATOR}      xpath=//android.widget.TextView[@text='CLOSE']/parent::android.view.View[@clickable='true']
+${EXPECTED_FAST_SEARCH_MSG}      Fast Search started successfully. Please allow a few minutes for the process to complete. If unsuccessful, check signal quality and reposition device if necessary. Fast Search may be started again after 5 minutes.
+${FAST_SEARCH_ERROR_TEXT}        Unable to start Fast Search. Please try again.
+${FAST_SEARCH_ERROR_MSG}         xpath=//android.widget.TextView[@text='${FAST_SEARCH_ERROR_TEXT}']
+#${CLOSE_DIALOG_BTN_LOCATOR}      xpath=//android.widget.TextView[@text='CLOSE']/parent::android.view.View[@clickable='true']
+${BACK_BTN_LOCATOR}              xpath=//android.view.View[@content-desc='back']/parent::android.view.View[@clickable='true']

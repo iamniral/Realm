@@ -1,0 +1,1051 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.13.7 on win32)" generated="2026-12-28T15:02:05.179231" rpa="false" schemaversion="5">
+<suite id="s1" name="Get Device Details Tests" source="C:\Users\Niral.Shah\PycharmProjects\Robot Framework\Realm\Realm\TestCases\Android\get_device_details_tests.robot">
+<test id="s1-t1" name="Verify User Connect To Device And Fetch Device Details Successfully" line="12">
+<kw name="Start Realm Application" owner="Android_config" type="SETUP">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${REMOTE_URL}</arg>
+<arg>platformName=${PLATFORM}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>appPackage=${APP_PACKAGE}</arg>
+<arg>appActivity=${APP_ACTIVITY}</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>dontStopAppOnReset=true</arg>
+<arg>newCommandTimeout=800</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2026-12-28T15:02:05.633496" elapsed="4.511097"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:05.632989" elapsed="4.511722"/>
+</kw>
+<kw name="Switch To The Testing Endpoint" owner="Android_keywords">
+<kw name="Open Settings Screen" owner="Android_keywords">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:17.927666" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]
+xpath criteria: //android.widget.ImageView[@content-desc="settings"]</msg>
+<arg>${SETTINGS_BUTTON}</arg>
+<arg>timeout=5525s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:10.145645" elapsed="7.782178"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:17.930611" level="INFO">Clicking element 'xpath=//android.widget.ImageView[@content-desc="settings"]'.</msg>
+<msg time="2026-12-28T15:02:18.122162" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="settings"]</msg>
+<arg>${SETTINGS_BUTTON}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:17.928043" elapsed="0.194260"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Hello, user is able to click on the Settings successfully.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:18.122578" elapsed="0.000858"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:10.145447" elapsed="7.978173"/>
+</kw>
+<kw name="Unlock Developer Options By Tapping Version" owner="Android_keywords">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:18.328146" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:18.124435" elapsed="0.203784"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:18.331035" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:19.135832" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:18.329103" elapsed="0.806801"/>
+</kw>
+<var name="${counter}">0</var>
+<status status="PASS" start="2026-12-28T15:02:18.328983" elapsed="0.806961"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:19.138098" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:19.396639" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:19.136168" elapsed="0.260607"/>
+</kw>
+<var name="${counter}">1</var>
+<status status="PASS" start="2026-12-28T15:02:19.136066" elapsed="0.260796"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:19.401004" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:19.664635" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:19.397245" elapsed="0.267478"/>
+</kw>
+<var name="${counter}">2</var>
+<status status="PASS" start="2026-12-28T15:02:19.397065" elapsed="0.267709"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:19.667655" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:19.942753" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:19.665021" elapsed="0.277805"/>
+</kw>
+<var name="${counter}">3</var>
+<status status="PASS" start="2026-12-28T15:02:19.664899" elapsed="0.277968"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:19.945570" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:20.700575" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:19.943069" elapsed="0.757642"/>
+</kw>
+<var name="${counter}">4</var>
+<status status="PASS" start="2026-12-28T15:02:19.942970" elapsed="0.758298"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:20.704923" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:20.963332" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:20.701897" elapsed="0.261534"/>
+</kw>
+<var name="${counter}">5</var>
+<status status="PASS" start="2026-12-28T15:02:20.701591" elapsed="0.261901"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:20.966100" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:21.210112" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:20.963792" elapsed="0.246384"/>
+</kw>
+<var name="${counter}">6</var>
+<status status="PASS" start="2026-12-28T15:02:20.963647" elapsed="0.246566"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:21.212250" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:21.496995" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:21.210396" elapsed="0.286738"/>
+</kw>
+<var name="${counter}">7</var>
+<status status="PASS" start="2026-12-28T15:02:21.210306" elapsed="0.286915"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:21.500433" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:21.798441" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:21.497624" elapsed="0.300953"/>
+</kw>
+<var name="${counter}">8</var>
+<status status="PASS" start="2026-12-28T15:02:21.497427" elapsed="0.301250"/>
+</iter>
+<iter>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:21.803772" level="INFO">Clicking element 'xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]'.</msg>
+<msg time="2026-12-28T15:02:22.107029" level="INFO">xpath criteria: //op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]</msg>
+<arg>${VERSION_ELEMENT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:21.799100" elapsed="0.308150"/>
+</kw>
+<var name="${counter}">9</var>
+<status status="PASS" start="2026-12-28T15:02:21.798901" elapsed="0.308436"/>
+</iter>
+<var>${counter}</var>
+<value>${tap_count}</value>
+<status status="PASS" start="2026-12-28T15:02:18.328295" elapsed="3.779081"/>
+</for>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Hello, user is able to Unlock Developer Options By Tapping Version successfully.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:22.107566" elapsed="0.000589"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:18.123996" elapsed="3.984335"/>
+</kw>
+<kw name="Navigate And Select Testing Endpoint" owner="Android_keywords">
+<kw name="Swipe By Percent" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:22.108875" level="WARN">Keyword 'Swipe By Percent' will not support int in ms for 'duration' in the future. Use timedelta with units ('ms' or 's') instead.</msg>
+<arg>50</arg>
+<arg>80</arg>
+<arg>50</arg>
+<arg>30</arg>
+<arg>1000</arg>
+<doc>Swipes from one percent of the screen to another percent, for an optional ``duration``.
+Normal swipe fails to scale for different screen resolutions, this can be avoided by using this keyword.</doc>
+<status status="PASS" start="2026-12-28T15:02:22.108731" elapsed="1.644722"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:24.228579" level="INFO">xpath criteria: //android.view.View[@clickable='true'][.//android.widget.TextView[@text='Support API Endpoint']]</msg>
+<arg>${SUPPORT_API_ENDPOINT}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:23.753675" elapsed="0.475018"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:24.232532" level="INFO">Clicking element 'xpath=//android.view.View[@clickable='true'][.//android.widget.TextView[@text='Support API Endpoint']]'.</msg>
+<msg time="2026-12-28T15:02:25.398607" level="INFO">xpath criteria: //android.view.View[@clickable='true'][.//android.widget.TextView[@text='Support API Endpoint']]</msg>
+<arg>${SUPPORT_API_ENDPOINT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:24.228918" elapsed="1.169791"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Hello, user is able to click on the suppot api endpoint successfully.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:25.398899" elapsed="0.000556"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:26.103475" level="INFO">xpath criteria: //android.view.View[@clickable='true'][.//android.widget.TextView[@text='Testing']]</msg>
+<arg>${TESTING_ENDPOINT}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:25.399662" elapsed="0.703934"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:26.107304" level="INFO">Clicking element 'xpath=//android.view.View[@clickable='true'][.//android.widget.TextView[@text='Testing']]'.</msg>
+<msg time="2026-12-28T15:02:26.916019" level="INFO">xpath criteria: //android.view.View[@clickable='true'][.//android.widget.TextView[@text='Testing']]</msg>
+<arg>${TESTING_ENDPOINT}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:26.103791" elapsed="0.812329"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:22.108530" elapsed="4.807686"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:10.145126" elapsed="16.771141"/>
+</kw>
+<kw name="Login Mobile App" owner="Android_keywords">
+<kw name="Enter Credentials" owner="Android_keywords">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:37.551724" level="INFO">xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]
+xpath criteria: (//android.widget.EditText)[1]</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>timeout=1120s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:26.917059" elapsed="10.634941"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:37.555119" level="INFO">Clicking element 'xpath=(//android.widget.EditText)[1]'.</msg>
+<msg time="2026-12-28T15:02:38.767420" level="INFO">xpath criteria: (//android.widget.EditText)[1]</msg>
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:37.552218" elapsed="1.215337"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:38.771039" level="INFO">Typing text 'globalstarapps' into text field 'xpath=(//android.widget.EditText)[1]'</msg>
+<msg time="2026-12-28T15:02:38.957383" level="INFO">xpath criteria: (//android.widget.EditText)[1]</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:38.767851" elapsed="0.189635"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>The value of the username variable is: ${username}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:38.957680" elapsed="0.000449"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:39.699732" level="INFO">xpath criteria: (//android.widget.EditText)[2]</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:38.958420" elapsed="0.741429"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:39.702861" level="INFO">Clicking element 'xpath=(//android.widget.EditText)[2]'.</msg>
+<msg time="2026-12-28T15:02:40.742334" level="INFO">xpath criteria: (//android.widget.EditText)[2]</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:39.700081" elapsed="1.042328"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:40.745464" level="INFO">Typing text 'SpotTest26!' into text field 'xpath=(//android.widget.EditText)[2]'</msg>
+<msg time="2026-12-28T15:02:40.956033" level="INFO">xpath criteria: (//android.widget.EditText)[2]</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:02:40.742551" elapsed="0.213563"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>The value of the password variable is: ${password}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:40.956266" elapsed="0.000502"/>
+</kw>
+<arg>${User1-Details}[username]</arg>
+<arg>${User1-Details}[password]</arg>
+<status status="PASS" start="2026-12-28T15:02:26.916853" elapsed="14.040017"/>
+</kw>
+<kw name="Submit Login Form" owner="Android_keywords">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:40.957345" elapsed="2.922265"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:44.141645" level="INFO">xpath criteria: //android.widget.Button[ancestor::android.view.View[./android.widget.TextView[@text='LOGIN']]]</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:43.879827" elapsed="0.261951"/>
+</kw>
+<kw name="Tap" owner="AppiumLibrary">
+<msg time="2026-12-28T15:02:45.671615" level="INFO">xpath criteria: //android.widget.Button[ancestor::android.view.View[./android.widget.TextView[@text='LOGIN']]]</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Taps the ``element`` for ``count`` times over the ``duration``. </doc>
+<status status="PASS" start="2026-12-28T15:02:44.142111" elapsed="1.529570"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Hello, Varibales entered successfully.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:45.671809" elapsed="0.000326"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Hello, user is able to click on the login successfully.</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:02:45.672251" elapsed="0.000291"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:40.957073" elapsed="4.715629"/>
+</kw>
+<kw name="Give The Permission" owner="Android_keywords">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:04:12.867714" level="INFO">xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]</msg>
+<arg>${Alow_Permission}</arg>
+<arg>timeout=150s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:02:45.672997" elapsed="87.195303"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-28T15:04:12.870859" level="INFO">Clicking element 'xpath=//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]'.</msg>
+<msg time="2026-12-28T15:04:13.086326" level="INFO">xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]</msg>
+<arg>${Alow_Permission}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:04:12.868617" elapsed="0.217828"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:45.672832" elapsed="87.413732"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:02:26.916636" elapsed="106.169988"/>
+</kw>
+<kw name="Validate scan screen parameter" owner="Android_keywords">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:04:13.677495" level="INFO">xpath criteria: //android.widget.TextView[@text="Scan"]</msg>
+<arg>${SCAN_XPATH}</arg>
+<arg>timeout=90s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:04:13.087827" elapsed="0.589806"/>
+</kw>
+<kw name="Element Text Should Be" owner="AppiumLibrary">
+<msg time="2026-12-28T15:04:13.681973" level="INFO">Verifying element 'xpath=//android.widget.TextView[contains(@text, "Filter")]' contains exactly text 'Filter'.</msg>
+<msg time="2026-12-28T15:04:13.837173" level="INFO">xpath criteria: //android.widget.TextView[contains(@text, "Filter")]</msg>
+<arg>${SCAN_FILTER}</arg>
+<arg>Filter</arg>
+<doc>Verifies that the element identified by ``locator`` contains the exact text ``expected``.</doc>
+<status status="PASS" start="2026-12-28T15:04:13.677904" elapsed="0.159369"/>
+</kw>
+<kw name="Element Text Should Be" owner="AppiumLibrary">
+<msg time="2026-12-28T15:04:13.840265" level="INFO">Verifying element 'xpath=//android.widget.TextView[contains(@text, "Config/Update")]' contains exactly text 'Config/Update'.</msg>
+<msg time="2026-12-28T15:04:14.001057" level="INFO">xpath criteria: //android.widget.TextView[contains(@text, "Config/Update")]</msg>
+<arg>${SCAN_CONFIG_UPDATE}</arg>
+<arg>Config/Update</arg>
+<doc>Verifies that the element identified by ``locator`` contains the exact text ``expected``.</doc>
+<status status="PASS" start="2026-12-28T15:04:13.837470" elapsed="0.163657"/>
+</kw>
+<kw name="Element Text Should Be" owner="AppiumLibrary">
+<msg time="2026-12-28T15:04:14.004595" level="INFO">Verifying element 'xpath=//android.widget.TextView[contains(@text, "Power Off")]' contains exactly text 'Power Off'.</msg>
+<msg time="2026-12-28T15:04:14.154917" level="INFO">xpath criteria: //android.widget.TextView[contains(@text, "Power Off")]</msg>
+<arg>${SCAN_POWER_OFF}</arg>
+<arg>Power Off</arg>
+<doc>Verifies that the element identified by ``locator`` contains the exact text ``expected``.</doc>
+<status status="PASS" start="2026-12-28T15:04:14.001273" elapsed="0.153772"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n${GREEN}\[PASS]${RESET} Realmapp brought to Scan screen</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:04:14.155319" elapsed="0.000676"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:04:13.087250" elapsed="1.068825"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-28T15:05:14.156841" level="INFO">Slept 1 minute.</msg>
+<arg>60s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-12-28T15:04:14.156299" elapsed="60.000756"/>
+</kw>
+<kw name="Fetch Devices And Connect To Target" owner="Android_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-28T15:05:14.158412" level="INFO">${device_locator} = xpath=//android.widget.TextView[starts-with(@text, 'gst-')]</msg>
+<var>${device_locator}</var>
+<arg>xpath=//android.widget.TextView[starts-with(@text, 'gst-')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.158157" elapsed="0.000274"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2026-12-28T15:05:14.350446" level="INFO">xpath criteria: //android.widget.TextView[starts-with(@text, 'gst-')]</msg>
+<arg>${device_locator}</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.158582" elapsed="0.191925"/>
+</kw>
+<kw name="Get Webelements" owner="AppiumLibrary">
+<msg time="2026-12-28T15:05:14.473483" level="INFO">xpath criteria: //android.widget.TextView[starts-with(@text, 'gst-')]</msg>
+<msg time="2026-12-28T15:05:14.473787" level="INFO">@{device_elements} = [ &lt;appium.webdriver.webelement.WebElement (session="35f99e45-cd4e-4393-8756-8990c577d144", element="00000000-0000-0dac-0000-014400000007")&gt; ]</msg>
+<var>@{device_elements}</var>
+<arg>${device_locator}</arg>
+<doc>Returns a list of [http://selenium-python.readthedocs.io/api.html#module-selenium.webdriver.remote.webelement|WebElement] objects matching ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.350629" elapsed="0.123217"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-28T15:05:14.474988" level="INFO">@{device_uids} = [ ]</msg>
+<var>@{device_uids}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.474105" elapsed="0.000952"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-28T15:05:14.475658" level="INFO">@{menu_lines} = [ ]</msg>
+<var>@{menu_lines}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.475284" elapsed="0.000413"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-28T15:05:14.476663" level="INFO">${index} = 1</msg>
+<var>${index}</var>
+<arg>${1}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.475864" elapsed="0.000819"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="AppiumLibrary">
+<msg time="2026-12-28T15:05:14.517465" level="INFO">Element '&lt;appium.webdriver.webelement.WebElement (session="35f99e45-cd4e-4393-8756-8990c577d144", element="00000000-0000-0dac-0000-014400000007")&gt;' text is 'gst-010010696390' </msg>
+<msg time="2026-12-28T15:05:14.517561" level="INFO">${serial} = gst-010010696390</msg>
+<var>${serial}</var>
+<arg>${el}</arg>
+<doc>Returns the text of the element with the ``locator``.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.476981" elapsed="0.040595"/>
+</kw>
+<kw name="Remove String" owner="String">
+<msg time="2026-12-28T15:05:14.517851" level="INFO">${uid} = 010010696390</msg>
+<var>${uid}</var>
+<arg>${serial}</arg>
+<arg>gst-</arg>
+<doc>Removes all ``removables`` from the given ``string``.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.517694" elapsed="0.000170"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-28T15:05:14.518130" level="INFO">${fw_xpath} = xpath=//android.widget.TextView[@text='gst-010010696390']/following::android.widget.TextView[contains(@text, 'v ')]</msg>
+<var>${fw_xpath}</var>
+<arg>xpath=//android.widget.TextView[@text='${serial}']/following::android.widget.TextView[contains(@text, 'v ')]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.517933" elapsed="0.000211"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Get Text" owner="AppiumLibrary">
+<kw name="Capture Page Screenshot" owner="AppiumLibrary">
+<msg time="2026-12-28T15:05:15.257672" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;img src="data:image/png;base64, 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bm61vj7ristVXFSsvPw8w/b0s+mWiUdXrnxLDz/8YIOBhJ+fn2644Xpdf/18nTp1Sueths306NFD/n5+9n5reuvtd5SZmWlph4WFycvL07DPxIkTFBAQYPc5AaAtzJp1hU6cPKn9+38wbF++YoUeeOB+RQwY4KDKGufIkSN6++1VNttnzpyhSRMnOqAidBYEHHBadWUWX339jT7//AtDqHHlrCvaqCoAcB59+9q3vGptunXrpjvvvN1m++nTZ/TEk09JqupJ8fLLr+iZp5+y65wmk0n9+jVvTozo6P2GXwwGDOiv3/z6V806JwC0pduW3qqsc1k6eeqUZVtp6Xk9++x/dO89d2vMmNEOrK5hO3bu0jvv2IYbI4YP16KFCxxQEToThqjA6VzMLcxW405Onjql//fXv+nzz7+wbAvp1k2//c2vdfnll7VliQDQafXpE6apNea2KCoqrnci05ZWYLXiwA1NWEYWABzJzc1NDz54v0JDQ21ee33Zcn3zzUYHVNUws9msTz75tNZwY8CA/rrnnrscUBU6GwIOOL3S0vNa/f4HeuqpZ5SRkSGTySRXV1dde+1c/fWvf1H//uEOrhAAOpesrCzL18OGDZW7u3ubXXvM6FGGdmZGZh17AkD75ePjo18+8gsFBwcZtpvNZn362edaufJNuydnbgvFxcV64cX/1TrnRljv3nrg/vvqHPIItCSGqMCpHTx4SKvefc+wRnh4eD/dcftt6lZjyUIAQNvIzc1VQsIxS3tiG4+1DgwMVGRkpGW52V27dtusAgMAziAgwF+/+fWv9Oy//6OsrGzDa3v27lPS8eO69dYlGjxokIMqrBITE6u331mlgh/nX6opLCxMj/ziIXl5eTmgMnRG9OCA07k4MiUt7axefe11S7jh6emhpUuX6Le/+TXhBgA4yO7deyxDCN3d3TW2lrHiZWVlSjh2zOaBvTF+OHBAW7duq/W1SRMnWL5OOHZMubm5Tb4OADhSYGCgfvXLRxQSEmLzWlZWtv773+e1cuWbzXo/barU1DS99NIreunlV2oNN/r166dfPvKwvL2927w2dF704ECHMG5clBYvWihfX19HlwIAndrBQ4cN7eLiEgUEVHdLPnnypF57fblycnIkSaNGjdKECeM0bOjQBj/hO5OSotjYI9qxY6dllZSEY8e05JZb5OnpYdmvtNS4MsyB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wWOCg4iIiIiIiIgMHhMcRERERERERGTwmOAgIiIiIiIiIoPHBAcRERERERERGTwmOIiIiIiIiIjI4DHBQUREREREREQGjwkOIiIiIiIiIjJ4THAQERERERERkcFjgoOIiIiIiIiIDB4THERERERERERk8JjgICIiIiIiIiKDxwQHERERERERERk8JjiIiIiIiIiIyOAxwUFEREREREREBo8JDiIiIiIiIiIyeEZCCKHvIIiIiIiIiIiIaoItOIiIiIiIiIjI4DHBQUREREREREQGjwkOIiIiIiIiIjJ4THAQERERERERkcFjgoOIiIiIiIiIDB4THERERERERERk8JjgICIiIiIiIiKDxwQHERERERERERk8JjiIiIiIiIiIyOAxwUFEREREREREBo8JDiIiIiIiIiIyeExwEBEREREREZHBY4KDiIiIiIiIiAweExxEREREREREZPCY4CAiIiIiIiIig8cEBxEREREREREZPCY4iIiIiIiIiMjgMcFBRERERERERAaPCQ4iIiIiIiIiMnhMcBARERERERGRwWOCg4iIiIiIiIgMHhMcRERERERERGTwmOAgIiIiIiIiIoPHBAcRERERERERGTwmOIiIiIiIiIjI4DHBQUREREREREQGjwkOIiIiIiIiIjJ4THAQERERERERkcFjgoOIiIiIiIiIDB4THERERERERERk8JjgICIiIiIiIiKDxwQHERERERERERk8JjiIiIiIiIiIyOAxwUFEREREREREBo8JDiIiIiIiIiIyeExwEBEREREREZHBY4KDiIiIiIiIiAweExxEREREREREZPCY4CAiIiIiIiIig8cEBxEREREREREZPCY4iIiIiIiIiMjgMcFBRERERERERAaPCQ4iIiIiIiIiMnhMcBARERERERGRwWOCg4iIiIiIiIgMHhMcRERERERERGTwmOAgIiIiIiIiIoPHBAcRERERERERGTwmOIiIiIiIiIjI4DHBQUREREREREQGjwkOIiIiIiIiIjJ4THAQERERERERkcFjgoOIiIiIiIiIDB4THERERERERERk8JjgICIiIiIiIiKDZ6zvAIiIiIhIWXh4OA4ePIjjx48jPj4eDx8+RE5Ojr7Dogqsra3h5OQEFxcXjBgxAuPGjUPHjh31HRYRUaNlJIQQ+g6CiIiIiB4LCwvD3LlzceHCBX2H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iwsGDhyo73CIiCCEQG5uLkpKSpQSE0xwNAKJiYmYMWMGgoKC6mwbzs7OWL9+PSZNmlRn2yAiIiIiIqLGSwiB7OxslJWVAVBOTDSGBEej7mQUANq0aYOjR49i3759GjsGrY6hQ4fixx9/RGRkJJMbREREREREVCdKS0uRlZUlT240Vo2+BUdlycnJiIyMRFhYGOLi4pCYmIi4uDikpaUhPz8fOTk5yM7OhqWlJVq0aAFLS0tYW1vD2dkZTzzxBFxdXeHu7o4ePXrA3t5e39UhIiIiIiKiBkwmkyE3N1dpemNswcEEBxEREREREZEBKioqUtsZdWNMcDTqYWKJiIiIiIiIDFF+fj6Kior0HYakMMFBREREREREZEByc3Mhk8n0HYbkMMFBREREREREZACEEMjJyUFpaam+Q5EkJjiIiIiIiIiIJK60tBS5ubmNfqQUTZjgICIiIiIiIpKwkpIS5ObmgmOEaMYEBxEREREREZGE5eTk6DsEg9BE3wEQEREREREREdUUExxEREREREREZPCY4CAiIiIiIiKSCFlZkb5DMFhMcBARERERERFJQGL+XWy99bG+wzBY7GSUiIiIiIiISM/CMi7hu8ilsDdrre9QDBYTHERERERERER6dCpxHwJur4dAmb5DMWhMcBARERERERHpQRlK8fPt9TiVuF/foTQITHAQERERERER1bOC0lxsiVyK8IzL+g6lwWCCg4iIiIiIiKgePSpMwIbw95GUf0/foTQoTHAQERERERER1ZP7ubewPvRd5JZk6TuUBocJDiIiIiIiIqJ6EJx6Gtuj/FFcVqTvUBokJjiIiIiIiIiI6tjh+J345d5mfYfRoDHBQURERERERFRHSoQMO6M/x8WUI/oOpcFjgoOIiIiIiIioDuTKMrExYjFis0P0HUqjwAQHERERERERUS0rQylW3piFR4UJVVpPCFFHETV8TfQdABEREREREVFDUybKqpzcAACBsjqIpnFggoOIiIiIiIiIDB4THERERERERERk8JjgICIiIiIiIqqha6mn9R1Co8cEBxEREREREVE1laEUe25/ib13vtZ3KI0eR1EhIiIiIiIiqoaC0lxsiVyK8IzLsG/mpO9wGj0mOIiIiIiIiIiq6FFhAjaEv4+k/Hv6DoX+hwkOIiIiIiIioiqIyQ7BpvBFyC3J0ncoVAETHERERERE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4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgAAACA9AQOAAAAID2BAwAAAEhP4AAAAADSEzgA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QVQBAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABAnsABAAAA5AkcAAAAQJ7AAQAAAOQJHAAAAECewAEAAADkCRwAAABA3upbvvKrJ2Ye/87ML3808/wzM5tnPsBV9818/PDMjUdnvvD1matv2oZRZ7Y2Z145cXZOvbI5Z05vztbmtlwWAAAACNizd2X2XbSYAwcXs3f/m+/ZWNna2tp649N3H5r5yT9v/wT3PzTzZ3/3oS5x8n/OzokXzs7W5tZ7HwwAAAB8pB04uGcu/dgf7tv4Q+D4pz+f+Y9/37mVN742841vfaBTX3np7Jz4rw9wJwkAAADwkbXvwGLWP7l3Zl5/Bsd3H9rZuDEz8/gjM//2D+/7tFMnN8UNAAAA4C1On9yc/37+tWawmF89sTPbUt7Ov/79zIvPva9TXj5+doeGAQAAAOpOnjg7r57anMU8/p3dXfnxR8750Fd/vzmvnvIkUQAAAOCdnTyxOYv55Y92d9X//Mk5H3r69x4oCgAAALy707/fnMU8/8zurvrCua939ozAAQAAALy7s69uzeK9DwMAAAA4vy3mY3+8uyteee7r7Vld2cFBAAAAgI+CPXtXZjE33LO7q/7JkXM+dN9FAgcAAADw7vZdtJjFbPzl7q668bVzPnTvRYvZu98uGgAAAOCdHTi4mMVcf9fMkb/anRUf/NuZy//ofZ2ytr5nh4YBAAAA6g4c3DN79y/+7yGjf/GPMzfdt7Mrbnxt5k//5n2ftv/AYg5esboDAwEAAABl+w4s5tKPvdYM/rD/46//Zefu5Lj/oZlvfOsDn37xZXvm0qtWZ2XhmRwAAADAa3durH9y7xufV7a2trbedMSvnph5/Dszv/zRzPPPzGyeef+rrO6b+fjhmRuPznzh6zNX3/Rh556Zma3NmVdOnJ1Tr2zOmdObs7W5LZcFAAAAAvbsXZl9Fy3mwMG3PrNz5eGHH956h/MAAAAAEryiBAAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAPIEDAAAAyBM4AAAAgDyBAwAAAMgTOAAAAIA8gQMAAADIEzgAAACAvNVlDwBcGC677LK59tpr59JLL53jx4/PL37xi2WPBOyQtbW1ueaaa+bKK698y/deeOGFefbZZ+fll19ewmQAwEeZwAHsqPX19fnSl740119//Zu+vrGxMY8++ug899xzS5oM2C6rq6tz+PDhOXTo0Bsh87289NJL8+yzz86vf/3refrpp+fMmTO7MCkA8FG28vDDD28tewjgo2d1dXXuvvvuufPOO9/1uO9973vz29/+dpemArbTgQMHZmNjY2655ZbZt2/fB77O6dOn56mnnponn3xyTp48uY0TArvt4MGDc/nlly9t/RdffHFOnDixtPWB5RI4gG13ww03zNGjR2dtbe09j/3d73433/72t3dhKmC7rK6uzh133DEbGxuzd+/ebbvu6dOn54knnpgnn3zSHR0Qs3///jly5Mjceuutyx5lnnrqqXnsscfm1KlTyx4F2GW2qADb5oorrpj77rtvrrvuunM+56qrrpr19fU5fvz4Dk4GbIfFYjE333zz3H333XPJJZds+/X37ds3X/ziF+fWW2+dxx57bH7+85/P1pb/w8D5bn19fb7yla/syM+FD+K2226bT3/60/PII4+4mwMuMN6iAnxoq6urc++99843v/nN9xU3XveJT3xiB6YCttNisZgjR47M/fffv+N/xFxyySXz5S9/eY4cOTIrKys7uhbw4R09evS8iRuvO3jw4Bw7dmzZYwC7zB0cwIfymc98Zu69994P9YvNnj17tnEiYCccPXp01289v+uuu2bv3r3z/e9/f1fXBc7d2traHDp0aNljvK1Dhw7N2tqatzbBBUTgAD6Q9fX1OXbs2Fx77bXLHgXYYceOHZtbbrllKWvfdttts1gs5tFHH13K+sC7O99/D7j66qvn6aefXvYYwC4ROID35fW3o9x+++2zWNjlBh9199xzz9Lixus+97nPzalTp+bHP/7xUucA3mp19fz+c2L//v3LHgHYRef3TyTgvLId21GAjk996lPv+arn3XLnnXfOM888M7/5zW+WPQoAcJ7y71fgPa2vr89Xv/rVefDBB8UNuEBcfPHF88ADDyx7jDesrKzMAw88MBdffPGyRwEAzlPu4ADeke0ocOG65557Zm1tbdljvMna2tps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" width="800px"&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into the log.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.679930" elapsed="0.578936"/>
+</kw>
+<msg time="2026-12-28T15:05:15.258925" level="INFO">xpath criteria: //android.widget.TextView[@text='gst-010010696390']/following::android.widget.TextView[contains(@text, 'v ')]</msg>
+<msg time="2026-12-28T15:05:15.259074" level="FAIL">WebDriverException: Message: java.util.ArrayList$ListItr cannot be cast to org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.
+Stacktrace:
+io.appium.uiautomator2.common.exceptions.UiAutomator2Exception: java.util.ArrayList$ListItr cannot be cast to org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.
+	at io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.findNodesUsingXpath2(AccessibilityNodeInfoDumper.java:376)
+	at io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.findNodes(AccessibilityNodeInfoDumper.java:388)
+	at io.appium.uiautomator2.utils.ElementLocationHelpers.getXPathNodeMatch(ElementLocationHelpers.java:127)
+	at io.appium.uiautomator2.utils.ElementLocationHelpers.findElements(ElementLocationHelpers.java:203)
+	at io.appium.uiautomator2.handler.FindElements.safeHandle(FindElements.java:69)
+	at io.appium.uiautomator2.handler.request.SafeRequestHandler.handle(SafeRequestHandler.java:59)
+	at io.appium.uiautomator2.server.AppiumServlet.handleRequest(AppiumServlet.java:259)
+	at io.appium.uiautomator2.server.AppiumServlet.handleHttpRequest(AppiumServlet.java:253)
+	at io.appium.uiautomator2.http.ServerHandler.channelRead(ServerHandler.java:77)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:374)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:360)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:352)
+	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:102)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:374)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:360)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:352)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:438)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:328)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:302)
+	at io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:253)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:374)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:360)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:352)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:287)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:374)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:360)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:352)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1422)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:374)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:360)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:931)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:163)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:700)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:635)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:552)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:514)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$6.run(SingleThreadEventExecutor.java:1044)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.lang.Thread.run(Thread.java:1571)
+Caused by: java.lang.ClassCastException: java.util.ArrayList$ListItr cannot be cast to org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType
+	at org.eclipse.wst.xml.xpath2.processor.internal.FollowingAxis.iterate(FollowingAxis.java:60)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:1317)
+	at org.eclipse.wst.xml.xpath2.processor.internal.ast.ForwardStep.accept(ForwardStep.java:147)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:2077)
+	at org.eclipse.wst.xml.xpath2.processor.internal.ast.AxisStep.accept(AxisStep.java:47)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.do_step(DefaultEvaluator.java:1113)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:1251)
+	at org.eclipse.wst.xml.xpath2.processor.internal.ast.XPathExpr.accept(XPathExpr.java:45)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.do_expr(DefaultEvaluator.java:339)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:368)
+	at org.eclipse.wst.xml.xpath2.processor.ast.XPath.accept(XPath.java:60)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.evaluate2(DefaultEvaluator.java:327)
+	at org.eclipse.wst.xml.xpath2.processor.ast.XPath.evaluate(XPath.java:133)
+	at io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.findNodesUsingXpath2(AccessibilityNodeInfoDumper.java:338)
+	... 39 more
+</msg>
+<arg>${fw_xpath}</arg>
+<doc>Returns the text of the element with the ``locator``.</doc>
+<status status="FAIL" start="2026-12-28T15:05:14.518449" elapsed="0.777291">WebDriverException: Message: java.util.ArrayList$ListItr cannot be cast to org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.
+Stacktrace:
+io.appium.uiautomator2.common.exceptions.UiAutomator2Exception: java.util.ArrayList$ListItr cannot be cast to org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType. Try changing the 'enforceXPath1' driver setting to 'true' in order to workaround the problem.
+	at io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.findNodesUsingXpath2(AccessibilityNodeInfoDumper.java:376)
+	at io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.findNodes(AccessibilityNodeInfoDumper.java:388)
+	at io.appium.uiautomator2.utils.ElementLocationHelpers.getXPathNodeMatch(ElementLocationHelpers.java:127)
+	at io.appium.uiautomator2.utils.ElementLocationHelpers.findElements(ElementLocationHelpers.java:203)
+	at io.appium.uiautomator2.handler.FindElements.safeHandle(FindElements.java:69)
+	at io.appium.uiautomator2.handler.request.SafeRequestHandler.handle(SafeRequestHandler.java:59)
+    [ Message content over the limit has been removed. ]
+...wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:2077)
+	at org.eclipse.wst.xml.xpath2.processor.internal.ast.AxisStep.accept(AxisStep.java:47)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.do_step(DefaultEvaluator.java:1113)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:1251)
+	at org.eclipse.wst.xml.xpath2.processor.internal.ast.XPathExpr.accept(XPathExpr.java:45)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.do_expr(DefaultEvaluator.java:339)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.visit(DefaultEvaluator.java:368)
+	at org.eclipse.wst.xml.xpath2.processor.ast.XPath.accept(XPath.java:60)
+	at org.eclipse.wst.xml.xpath2.processor.DefaultEvaluator.evaluate2(DefaultEvaluator.java:327)
+	at org.eclipse.wst.xml.xpath2.processor.ast.XPath.evaluate(XPath.java:133)
+	at io.appium.uiautomator2.core.AccessibilityNodeInfoDumper.findNodesUsingXpath2(AccessibilityNodeInfoDumper.java:338)
+	... 39 more</status>
+</kw>
+<msg time="2026-12-28T15:05:15.295935" level="INFO">${fw_ok} = FAIL</msg>
+<msg time="2026-12-28T15:05:15.295972" level="INFO">${fw_ver} = WebDriverException: Message: java.util.ArrayList$ListItr cannot be cast to org.eclipse.wst.xml.xpath2.processor.internal.types.NodeType. Try changing the 'enforceXPath1' driver setting to 'true' in or...</msg>
+<var>${fw_ok}</var>
+<var>${fw_ver}</var>
+<arg>Get Text</arg>
+<arg>${fw_xpath}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-12-28T15:05:14.518220" elapsed="0.777769"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-28T15:05:15.296590" level="INFO">${fw_display} = Unknown FW</msg>
+<var>${fw_display}</var>
+<arg>'${fw_ok}' == 'PASS'</arg>
+<arg>${fw_ver}</arg>
+<arg>Unknown FW</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.296121" elapsed="0.000486"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${device_uids}</arg>
+<arg>${uid}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.296679" elapsed="0.000145"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${menu_lines}</arg>
+<arg>[${index}] ${serial} | FW: ${fw_display}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.296882" elapsed="0.000115"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-28T15:05:15.297358" level="INFO">${index} = 2</msg>
+<var>${index}</var>
+<arg>${index} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.297056" elapsed="0.000320"/>
+</kw>
+<var name="${el}">&lt;appium.webdriver.webelement.WebElement (session="35f99e45-cd4e-4393-8756-8990c577d144", element="00000000-0000-0dac-0000-014400000007")&gt;</var>
+<status status="PASS" start="2026-12-28T15:05:14.476920" elapsed="0.820478"/>
+</iter>
+<var>${el}</var>
+<value>@{device_elements}</value>
+<status status="PASS" start="2026-12-28T15:05:14.476750" elapsed="0.820671"/>
+</for>
+<kw name="Catenate" owner="BuiltIn">
+<msg time="2026-12-28T15:05:15.297652" level="INFO">${menu_text} = [1] gst-010010696390 | FW: Unknown FW</msg>
+<var>${menu_text}</var>
+<arg>SEPARATOR=\n</arg>
+<arg>@{menu_lines}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.297493" elapsed="0.000172"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n============================================================</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.297722" elapsed="0.000307"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>AVAILABLE DEVICES ON SCAN SCREEN</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.298117" elapsed="0.000197"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>============================================================</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.298375" elapsed="0.000140"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${menu_text}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.298571" elapsed="0.000165"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>============================================================</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.298791" elapsed="0.000420"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<msg time="2026-12-28T15:05:15.299597" level="FAIL">Target device 'gst-010010694379' was not found in the scanned devices.</msg>
+<arg>${device_uids}</arg>
+<arg>${TARGET_UID}</arg>
+<arg>msg=Target device 'gst-${TARGET_UID}' was not found in the scanned devices.</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="FAIL" start="2026-12-28T15:05:15.299292" elapsed="0.000366">Target device 'gst-010010694379' was not found in the scanned devices.</status>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${TARGET_UID}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.299740" elapsed="0.000012"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\nConnecting to target device: gst-${TARGET_UID}...\n</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.299799" elapsed="0.000009"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<var>${device_serial}</var>
+<var>${fw_version}</var>
+<arg>90s</arg>
+<arg>1s</arg>
+<arg>Select Device And Connect</arg>
+<arg>${TARGET_UID}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.299865" elapsed="0.000009"/>
+</kw>
+<return>
+<value>${TARGET_UID}</value>
+<value>${device_serial}</value>
+<value>${fw_version}</value>
+<status status="NOT RUN" start="2026-12-28T15:05:15.299908" elapsed="0.000018"/>
+</return>
+<var>${TARGET_UID}</var>
+<var>${device_serial}</var>
+<var>${fw_version}</var>
+<doc>Fetches all visible devices on the Scan screen, logs them, and connects to the hardcoded TARGET_UID.</doc>
+<status status="FAIL" start="2026-12-28T15:05:14.157864" elapsed="1.142132">Target device 'gst-010010694379' was not found in the scanned devices.</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Connected to Model: ${device_serial} | Version: ${fw_version}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.300185" elapsed="0.000013"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Connected to Model: ${device_serial} | Version: ${fw_version}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.300395" elapsed="0.000015"/>
+</kw>
+<kw name="Validate Connection And Reading Modals" owner="Android_keywords">
+<arg>${TARGET_UID}</arg>
+<status status="NOT RUN" start="2026-12-28T15:05:15.300648" elapsed="0.000017"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<arg>${UID_VALUE}</arg>
+<arg>timeout=60s</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.300755" elapsed="0.000010"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<var>${details_passed}</var>
+<var>${details_err}</var>
+<arg>Scroll And Validate All Device Details</arg>
+<arg>${ALL_DEVICE_DETAILS_MAP}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.300897" elapsed="0.000010"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<arg>${BACK_ARROW_DEVICE_DETAILS_TAP}</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element specified by the ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.300986" elapsed="0.000008"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<arg>${BACK_ARROW_DEVICE_DETAILS_TAP}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.301070" elapsed="0.000008"/>
+</kw>
+<kw name="Validate scan screen parameter" owner="Android_keywords">
+<status status="NOT RUN" start="2026-12-28T15:05:15.301174" elapsed="0.000011"/>
+</kw>
+<if>
+<branch type="IF" condition="'${details_passed}' == 'FAIL'">
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Fail</arg>
+<arg>${details_err}</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-28T15:05:15.301317" elapsed="0.000010"/>
+</kw>
+<status status="NOT RUN" start="2026-12-28T15:05:15.301256" elapsed="0.000139"/>
+</branch>
+<status status="NOT RUN" start="2026-12-28T15:05:15.301240" elapsed="0.000172"/>
+</if>
+<kw name="Stop Realm Application" owner="Android_config" type="TEARDOWN">
+<kw name="Close Application" owner="AppiumLibrary">
+<doc>Closes the current application and the webdriver session.</doc>
+<status status="PASS" start="2026-12-28T15:05:15.301743" elapsed="0.875625"/>
+</kw>
+<status status="PASS" start="2026-12-28T15:05:15.301603" elapsed="0.875837"/>
+</kw>
+<doc>Logs in, scans available devices,connect to target device and validates all device details.</doc>
+<tag>regression</tag>
+<status status="FAIL" start="2026-12-28T15:02:05.632380" elapsed="190.545278">Target device 'gst-010010694379' was not found in the scanned devices.</status>
+</test>
+<status status="FAIL" start="2026-12-28T15:02:05.181226" elapsed="190.997484"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">regression</stat>
+</tag>
+<suite>
+<stat name="Get Device Details Tests" id="s1" pass="0" fail="1" skip="0">Get Device Details Tests</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-12-28T15:02:22.108875" level="WARN">Keyword 'Swipe By Percent' will not support int in ms for 'duration' in the future. Use timedelta with units ('ms' or 's') instead.</msg>
+</errors>
+</robot>

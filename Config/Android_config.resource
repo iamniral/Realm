@@ -20,6 +20,6 @@ Start Realm Application
     ...                 automationName=UiAutomator2
     ...                 dontStopAppOnReset=true        # Prevents Appium from closing the process on state shifts
     ...                 newCommandTimeout=800    # Keeps the session alive for 5 minutes of idling
-
+    ...                 appium:noReset=${True}
 Stop Realm Application
     Close Application

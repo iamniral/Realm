@@ -102,10 +102,25 @@ Switch To The Testing Endpoint
     Unlock Developer Options By Tapping Version
     Navigate And Select Testing Endpoint
 
+#Login Mobile App
+#    Enter Credentials   ${User1-Details}[username]   ${User1-Details}[password]
+#    Submit Login Form
+#    Give The Permission
+
 Login Mobile App
-    Enter Credentials   ${User1-Details}[username]   ${User1-Details}[password]
-    Submit Login Form
-    Give The Permission
+    [Documentation]    Checks if an active session exists; logs in only if not already logged in.
+    # Replace ${HOME_SCREEN_ELEMENT} with an actual locator visible only after login
+    ${is_logged_in}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${HOME_SCREEN_ELEMENT}    timeout=5s
+
+    IF    not ${is_logged_in}
+        Log    No active session found. Proceeding with login...
+        Enter Credentials   ${User1-Details}[username]   ${User1-Details}[password]
+        Submit Login Form
+        Give The Permission
+    ELSE
+        Log    Active session detected. Skipping login steps.
+    END
+
      
 # Verify Page Title Is Scan
 #      [Documentation]    Verifies that the page title displays the text 'Scan'.

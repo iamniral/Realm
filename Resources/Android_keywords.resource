@@ -108,8 +108,13 @@ Switch To The Testing Endpoint
 #    Give The Permission
 
 Ensure Testing Endpoint And Login
-    [Documentation]    Checks if an active session exists. If not, switches to the testing endpoint and logs in.
-    ${is_logged_in}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${HOME_SCREEN_ELEMENT}    timeout=5s
+    [Documentation]    Launches app if not already open (for single-file runs), then switches endpoint and logs in if no active session exists.
+    ${has_session}=    Run Keyword And Return Status    Get Window Size
+    IF    not ${has_session}
+        Suite And Device Setup
+    END
+
+    ${is_logged_in}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${HOME_SCREEN_ELEMENT}    timeout=8s
 
     IF    not ${is_logged_in}
         Log To Console    No active session found. Switching to testing endpoint and logging in...
@@ -120,6 +125,7 @@ Ensure Testing Endpoint And Login
     ELSE
         Log To Console    Active session detected. Skipping endpoint switch and login.
     END
+
 
      
 # Verify Page Title Is Scan

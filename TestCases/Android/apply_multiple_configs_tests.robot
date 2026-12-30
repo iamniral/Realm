@@ -4,9 +4,6 @@ Resource          ../../Resources/Android_keywords.resource
 Library           OperatingSystem
 Library           String
 
-Suite Setup       Suite And Device Setup
-Suite Teardown    Suite And Device Teardown
-
 *** Variables ***
 # Path where execution results will be recorded
 ${RESULTS_CSV}    ${CURDIR}/execution_results.csv

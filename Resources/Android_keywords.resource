@@ -114,7 +114,7 @@ Ensure Testing Endpoint And Login
         Suite And Device Setup
     END
 
-    ${is_logged_in}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${HOME_SCREEN_ELEMENT}    timeout=8s
+    ${is_logged_in}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${HOME_SCREEN_ELEMENT}    timeout=20s
 
     IF    not ${is_logged_in}
         Log To Console    No active session found. Switching to testing endpoint and logging in...

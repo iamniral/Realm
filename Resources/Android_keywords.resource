@@ -281,9 +281,16 @@ Scroll Down Until Text Is Found
     Click Element    android=dom=${selector}
 
 Give The Permission
-   # Tap allow on the permission dialog
-    Wait Until Element Is Visible    ${Alow_Permission}  timeout=150s
-    Click Element         ${Alow_Permission}
+    [Documentation]    Taps Allow if the permission dialog appears; skips cleanly if already granted.
+    ${is_permission_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Alow_Permission}    timeout=8s
+
+    IF    ${is_permission_visible}
+        Click Element    ${Alow_Permission}
+        Log To Console    Permission dialog appeared and Allow was clicked.
+    ELSE
+        Log To Console    Permission dialog not shown. Skipping to next flow.
+    END
+
 
 Open Config Screen
   # Open configuration profile screen

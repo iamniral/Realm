@@ -2,8 +2,8 @@
 Resource          ../../Config/Android_config.resource
 Resource          ../../Resources/Android_keywords.resource
 
-Test Setup        Suite And Device Setup
-Test Teardown     Suite And Device Teardown
+Suite Setup       Suite And Device Setup
+Suite Teardown    Suite And Device Teardown
 
 *** Test Cases ***
 Verify The User Can Perform Nordic Firmware Update

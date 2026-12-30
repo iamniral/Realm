@@ -2,8 +2,8 @@
 Resource          ../../Config/Android_config.resource
 Resource          ../../Resources/Android_keywords.resource
 
-Test Setup        Start Realm Application
-Test Teardown     Stop Realm Application
+Suite Setup       Suite And Device Setup
+Suite Teardown    Suite And Device Teardown
 
 *** Variables ***
 ${TARGET_UID}     010010694379

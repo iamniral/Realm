@@ -4,8 +4,8 @@ Resource          ../../Resources/Android_keywords.resource
 Library           OperatingSystem
 Library           String
 
-Test Setup        Start Realm Application
-Test Teardown     Stop Realm Application
+Suite Setup       Suite And Device Setup
+Suite Teardown    Suite And Device Teardown
 
 *** Variables ***
 # Path where execution results will be recorded

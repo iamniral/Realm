@@ -4,8 +4,8 @@ Resource          ../../Resources/Android_keywords.resource
 
 
 
-Test Setup        Suite And Device Setup
-Test Teardown     Suite And Device Teardown
+Suite Setup       Suite And Device Setup
+Suite Teardown    Suite And Device Teardown
 
 *** Test Cases ***
 Verify User Can Switch To Testing Endpoint And Login

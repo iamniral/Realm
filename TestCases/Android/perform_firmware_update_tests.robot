@@ -4,8 +4,8 @@ Resource          ../../Resources/Android_keywords.resource
 #Resource         ../Resources/Firmware_keywords.resource
 #Library     SerialLibrary    # Add this line
 
-Test Setup        Suite And Device Setup
-Test Teardown     Suite And Device Teardown
+Suite Setup       Suite And Device Setup
+Suite Teardown    Suite And Device Teardown
 
 *** Test Cases ***
 Verify the Firmware Update Status Success or No Update Needed or Failed 

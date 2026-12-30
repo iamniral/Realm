@@ -282,7 +282,7 @@ Scroll Down Until Text Is Found
 
 Give The Permission
     [Documentation]    Taps Allow if the permission dialog appears; skips cleanly if already granted.
-    ${is_permission_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Alow_Permission}    timeout=8s
+    ${is_permission_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Alow_Permission}    timeout=20s
 
     IF    ${is_permission_visible}
         Click Element    ${Alow_Permission}

@@ -30,7 +30,7 @@ ${Alow_Permission}           xpath=//android.widget.Button[contains(@text, 'Allo
 ${TITLE_LOCATOR}             xpath=//android.view.View[./android.widget.TextView[@text='Scan']]
 #config button
 ${CONFIG_UPDATE_BUTTON}      xpath=//op1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[1]/android.view.View[2]
-${HOME_SCREEN_ELEMENT}       xpath=//android.widget.TextView[@text="Scan"]
+${HOME_SCREEN_ELEMENT}       xpath=//android.view.View[@content-desc="Config/Update"]
 
 # Highly specific button locators based on the screen layout
 ${BTN_FILTER}                xpath=//android.view.View[@clickable='true' and .//android.widget.TextView[@text='Filter']]

@@ -12,15 +12,16 @@ ${APP_ACTIVITY}   com.globalstar.iot.system.MainActivity
 
 *** Keywords ***
 Start Realm Application
-    Open Application    ${REMOTE_URL}    
-    ...                 platformName=${PLATFORM}    
-    ...                 deviceName=${DEVICE_NAME}    
-    ...                 appPackage=${APP_PACKAGE}    
-    ...                 appActivity=${APP_ACTIVITY}    
-    ...                 automationName=UiAutomator2
-    ...                 dontStopAppOnReset=true        # Prevents Appium from closing the process on state shifts
-    ...                 newCommandTimeout=800    # Keeps the session alive for 5 minutes of idling
+    Open Application    ${REMOTE_URL}
+    ...                 platformName=${PLATFORM}
+    ...                 appium:deviceName=${DEVICE_NAME}
+    ...                 appium:appPackage=${APP_PACKAGE}
+    ...                 appium:appActivity=${APP_ACTIVITY}
+    ...                 appium:appWaitActivity=*
+    ...                 appium:automationName=UiAutomator2
     ...                 appium:noReset=${True}
+    ...                 appium:forceAppLaunch=${True}
+    ...                 appium:newCommandTimeout=800
 
 Stop Realm Application
     Close Application

@@ -2,9 +2,6 @@
 Resource          ../../Config/Android_config.resource
 Resource          ../../Resources/Android_keywords.resource
 
-Suite Setup       Suite And Device Setup
-Suite Teardown    Suite And Device Teardown
-
 *** Test Cases ***
 Verify Config/update modal successfully
     [Documentation]    Verifies the Config/Update modal elements and ensures cancelling returns cleanly to the Scan screen.

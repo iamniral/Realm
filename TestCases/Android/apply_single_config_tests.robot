@@ -11,8 +11,9 @@ Verify User Can apply configuration profile sucssfully
     [Documentation]    Apply configuration profile
     [Tags]    smoke
 
-    Switch To The Testing Endpoint
-    Login Mobile App
+#    Switch To The Testing Endpoint
+#    Login Mobile App
+    Ensure Testing Endpoint And Login
     Open Config Screen   
     Select Config profile
     Apply Config Profile and Validate Result

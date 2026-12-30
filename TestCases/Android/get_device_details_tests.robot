@@ -13,8 +13,9 @@ Verify User Connect To Device And Fetch Device Details Successfully
     [Documentation]    Logs in, scans available devices,connect to target device and validates all device details.
     [Tags]    regression
 
-    Switch To The Testing Endpoint
-    Login Mobile App
+#    Switch To The Testing Endpoint
+#    Login Mobile App
+    Ensure Testing Endpoint And Login
     Validate scan screen parameter
     Sleep                60s
 

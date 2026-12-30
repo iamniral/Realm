@@ -10,8 +10,9 @@ Verify Config/update modal successfully
     [Documentation]    Verifies the Config/Update modal elements and ensures cancelling returns cleanly to the Scan screen.
     [Tags]    smoke
 
-    Switch To The Testing Endpoint
-    Login Mobile App
+#    Switch To The Testing Endpoint
+#    Login Mobile App
+    Ensure Testing Endpoint And Login
     Validate scan screen parameter
 
     Open Config/Update modal and verify all elements

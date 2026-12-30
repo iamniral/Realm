@@ -107,18 +107,18 @@ Switch To The Testing Endpoint
 #    Submit Login Form
 #    Give The Permission
 
-Login Mobile App
-    [Documentation]    Checks if an active session exists; logs in only if not already logged in.
-    # Replace ${HOME_SCREEN_ELEMENT} with an actual locator visible only after login
+Ensure Testing Endpoint And Login
+    [Documentation]    Checks if an active session exists. If not, switches to the testing endpoint and logs in.
     ${is_logged_in}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${HOME_SCREEN_ELEMENT}    timeout=5s
 
     IF    not ${is_logged_in}
-        Log    No active session found. Proceeding with login...
-        Enter Credentials   ${User1-Details}[username]   ${User1-Details}[password]
+        Log To Console    No active session found. Switching to testing endpoint and logging in...
+        Switch To The Testing Endpoint
+        Enter Credentials    ${User1-Details}[username]    ${User1-Details}[password]
         Submit Login Form
         Give The Permission
     ELSE
-        Log    Active session detected. Skipping login steps.
+        Log To Console    Active session detected. Skipping endpoint switch and login.
     END
 
      

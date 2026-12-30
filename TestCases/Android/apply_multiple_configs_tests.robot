@@ -16,8 +16,9 @@ Verify User Can apply configuration profile sucssfully
     [Documentation]    Apply configuration profiles from CSV one by one and track results
     [Tags]    smoke
 
-    Switch To The Testing Endpoint
-    Login Mobile App
+#    Switch To The Testing Endpoint
+#    Login Mobile App
+    Ensure Testing Endpoint And Login
     #Initialize the Results File with clean headers
     Create File       ${RESULTS_CSV}    Profile_Name,Status,Reason\n
     

@@ -288,7 +288,7 @@ Scroll Down Until Text Is Found
 
 Give The Permission
     [Documentation]    Taps Allow if the permission dialog appears; skips cleanly if already granted.
-    ${is_permission_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Alow_Permission}    timeout=20s
+    ${is_permission_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Alow_Permission}    timeout=120s
 
     IF    ${is_permission_visible}
         Click Element    ${Alow_Permission}
@@ -507,6 +507,7 @@ Verify Firmware Update And AT Aggregate Version
     # Test continues and ends as PASS while logging full status in the report
     Log To Console     \nTest completed with final status: PASS
     Sleep         25s
+    Ensure Active Appium Session
 
 #keywords related to config/update
 Open Config/Update modal and verify all elements

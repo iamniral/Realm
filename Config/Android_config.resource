@@ -20,7 +20,7 @@ Start Realm Application
     ...                 appium:appWaitActivity=*
     ...                 appium:automationName=UiAutomator2
     ...                 appium:noReset=${True}
-    ...                 appium:forceAppLaunch=${True}
+#    ...                 appium:forceAppLaunch=${True}
     ...                 appium:newCommandTimeout=800
 
 Stop Realm Application

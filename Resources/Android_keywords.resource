@@ -724,3 +724,12 @@ Validate Connection And Reading Modals
     ELSE
         Log To Console    [INFO] 'READING DEVICE DETAILS' modal already finished loading
     END
+
+Ensure Active Appium Session
+    [Documentation]    Verifies UiAutomator2 is alive before each test; reconnects seamlessly if it crashed.
+    ${is_alive}=    Run Keyword And Return Status    Get Window Size
+    IF    not ${is_alive}
+        Log To Console    UiAutomator2 crashed! Reconnecting Appium session without resetting app data...
+        Run Keyword And Ignore Error    Close All Applications
+        Start Realm Application
+    END
